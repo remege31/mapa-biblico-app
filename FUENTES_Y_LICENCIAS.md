@@ -52,10 +52,4 @@ Muestra estratificada de 15 entradas (seed fija) contra Sefaria y el tafsir de I
 | joppa | Ibn Kathir (As-Saffat, Yunus) | ✓ tema Yunus; no nombra Jope |
 | gath | Corán 2:246-251 | ✓ Talut y Yalut (por conocimiento, no consultada) |
 | zobah, judea, egipto, nazareth | "Tanaj / Talmud", "Talmud", "Corán / Hadiz" (x2) | vagas: no verificables |
-Resumen: 7 correctas, 2 parciales, 2 erróneas (+1 obra inexistente), 4 vagas. Pendiente decidir el alcance de la revisión completa (~250 menciones).
-
-## Pendiente
-1. Comprobar una muestra (~15) de `fuente_primaria`/`fuente_secundaria` de tradiciones (Talmud 108 menciones, Midrash 47, Corán 46, Ibn Kathir 27) contra Sefaria/Altafsir; las generó IA y no están verificadas.
-2. ~~Fronteras GPL-3.0 (`public/data/geo/`)~~ — resuelto el 2026-11-03: se redistribuyen bajo GPL-3.0 y se añadió `public/data/geo/LEEME.md` con la autoría y la licencia; el código sigue en MIT por tratarse de archivos de datos separados (lectura habitual, no es asesoría legal).
-3. Coordenadas por revisar (Arpad, Ezion-geber y 9 grupos con coords idénticas); registrar la fuente de las 77 `revisada`.
-4. Actualizar "Datos actualizados en octubre de 2026" (`src_cite_text` en `ui.ts`) cuando cambien los datos.
+Resumen: 7 correctas, 2 parciales, 2 erróneas (+1 obra inexistente), 4 vagas.
