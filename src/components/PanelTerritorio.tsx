@@ -80,7 +80,7 @@ export function PanelTerritorio({ territorio, onClose, onBack, lugares, onSelect
                 fontSize: 14,
                 color: 'var(--gray)',
                 lineHeight: 1.65,
-                fontFamily: 'Georgia, serif',
+                fontFamily: 'var(--font)',
                 borderLeft: `2px solid ${c}66`,
                 paddingLeft: 10,
               }}>

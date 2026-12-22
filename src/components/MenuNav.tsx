@@ -72,7 +72,7 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
   return (
     <LangContext.Provider value={lang}>
     <>
-      <DrawerHeader title={`${t(lang, 'app_title')} ${t(lang, 'map_subtitle')}`} onClose={onClose} />
+      <DrawerHeader title={t(lang, 'app_title')} onClose={onClose} />
       <div id="panel-body" className="panel-body-scroll">
         <button className="menu-last-place" onClick={onGoToPlace}>
           <span className="menu-last-text">
@@ -144,13 +144,13 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
             </button>
             {open === 'acerca' && (
               <div className="acc-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'Georgia, serif', margin: 0 }}>
+                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'var(--font)', margin: 0 }}>
                   {t(lang, 'about_p1')}
                 </p>
-                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'Georgia, serif', margin: 0 }}>
+                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'var(--font)', margin: 0 }}>
                   {t(lang, 'about_p2')}
                 </p>
-                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'Georgia, serif', margin: 0 }}>
+                <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink)', fontFamily: 'var(--font)', margin: 0 }}>
                   {t(lang, 'about_p3')}
                 </p>
               </div>
@@ -202,7 +202,7 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
             {open === 'creditos' && (
               <div className="acc-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>
-                  <div style={{ fontSize: 16, fontFamily: 'Georgia, serif', color: 'var(--ink)', marginBottom: 2 }}>Rebeca Martínez</div>
+                  <div style={{ fontSize: 16, fontFamily: 'var(--font)', color: 'var(--ink)', marginBottom: 2 }}>Rebeca Martínez</div>
                   <div style={{ fontSize: 13, color: 'var(--gray)' }}>{t(lang, 'credits_role')}</div>
                 </div>
                 <div style={{ borderTop: '1px solid var(--beige)', paddingTop: 12 }}>

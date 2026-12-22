@@ -157,7 +157,7 @@ export function useTerritoryLayer(opts: {
                   user-select:none;
                 ">
                   <div style="
-                    font-family:Georgia,serif;
+                    font-family:var(--font);
                     font-size:${labelFontSize}px;
                     font-weight:600;
                     color:${color};
@@ -167,7 +167,7 @@ export function useTerritoryLayer(opts: {
                     line-height:1.3;
                   ">${getTerritoryName(lang, name)}</div>
                   ${tipo && showCategoria ? `<div style="
-                    font-family:system-ui,sans-serif;
+                    font-family:var(--font-ui);
                     font-size:${categoriaFontSize}px;
                     color:#6B6054;
                     text-shadow:0 0 3px var(--label-halo),0 0 6px var(--label-halo);

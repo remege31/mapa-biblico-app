@@ -8,7 +8,7 @@ import { labelStyle, type LabelPos } from './labelLayout'
 const PIN_RADIUS: Record<string, number> = { primario: 6, secundario: 5, terciario: 3, sublugar: 3, monte: 4, agua_mayor: 5, agua_menor: 3 }
 const PIN = { fill: '#3C3C3C', stroke: '#fff', labelSize: 11 }
 
-export const LABEL_FONT = 'system-ui, sans-serif'
+export const LABEL_FONT = 'Inter, system-ui, sans-serif'
 
 /* Medidas que comparten el dibujo del pin y la colocación de su etiqueta */
 export function pinMetrics(lugar: Lugar, zoom: number, selected: boolean) {
@@ -77,7 +77,7 @@ export function makeIcon(
       position:absolute;bottom:calc(50% + ${r + 12}px);left:50%;
       transform:translateX(-50%);
       background:#3C3C3C;color:#F5F0E8;
-      font-size:12px;font-family:system-ui,sans-serif;
+      font-size:12px;font-family:var(--font-ui);
       padding:4px 8px;border-radius:6px;
       white-space:nowrap;pointer-events:none;
       box-shadow:0 2px 6px rgba(0,0,0,0.3);

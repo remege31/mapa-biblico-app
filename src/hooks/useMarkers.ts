@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 import L from 'leaflet'
 import type { Lugar, ModoTestamento } from '../types/lugar'
@@ -40,6 +40,14 @@ export function useMarkers(opts: {
     lugares, lugaresActive, naturalezaActive, territoriosActive, testamento, selectedId, showHint, periodId, zoom, subtiposOcultos,
   } = opts
   const ocultosKey = subtiposOcultos.join(',')
+
+  /* el hueco de cada nombre se mide con su letra: se recoloca cuando esa letra ha cargado */
+  const [letraLista, setLetraLista] = useState(false)
+  useEffect(() => {
+    let vivo = true
+    document.fonts.load(`500 14px ${LABEL_FONT}`).then(() => { if (vivo) setLetraLista(true) }, () => {})
+    return () => { vivo = false }
+  }, [])
 
   useEffect(() => {
     const map = mapRef.current
@@ -181,5 +189,5 @@ export function useMarkers(opts: {
     sync()
     map.on('moveend', sync)
     return () => { map.off('moveend', sync) }
-  }, [lugares, selectedId, zoom, showHint, periodId, testamento, lugaresActive, naturalezaActive, territoriosActive, ocultosKey])
+  }, [lugares, selectedId, zoom, showHint, periodId, testamento, lugaresActive, naturalezaActive, territoriosActive, ocultosKey, letraLista])
 }

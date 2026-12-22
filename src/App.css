@@ -44,7 +44,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-ui);
   background: var(--paper);
   color: var(--ink);
   /* T2a: contexto de posición para los controles flotantes */
@@ -71,7 +71,7 @@
 }
 
 #topbar-title {
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 17px;
   color: var(--topbar-text);
   letter-spacing: 0.03em;
@@ -154,7 +154,7 @@
 }
 
 .testament-btn {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 500;
   text-align: center;
@@ -216,7 +216,7 @@
 .tl-reset {
   flex-shrink: 0;
   align-self: center;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
   color: var(--gray);
@@ -275,7 +275,7 @@
 .tl-node.nt .tl-dot { background: var(--terra); }
 
 .tl-node-name {
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 13px;
   color: var(--gray);
   line-height: 1.15;
@@ -284,7 +284,7 @@
 .tl-node.nt .tl-node-name { color: var(--terra); }
 
 .tl-node-range {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--gray);
   line-height: 1.1;
@@ -390,7 +390,7 @@
   font-size: 14px;
   color: var(--gray);
   text-align: center;
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-style: italic;
   line-height: 1.6;
 }
@@ -407,7 +407,7 @@
   font-size: 12px;
   color: var(--gray);
   font-style: italic;
-  font-family: Georgia, serif;
+  font-family: var(--font);
 }
 
 /* ─── panel scroll + fade ─────────────────────────────────────────────────── */
@@ -555,7 +555,7 @@
 }
 
 .story-title {
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 15px;
   color: var(--ink);
 }
@@ -615,7 +615,7 @@
 }
 
 
-.pname { font-family: Georgia, serif; font-size: 15px; color: var(--ink); }
+.pname { font-family: var(--font); font-size: 15px; color: var(--ink); }
 .prole { font-size: 12px; color: var(--terra); }
 
 /* ─── contexto religioso ──────────────────────────────────────────────────── */
@@ -644,7 +644,7 @@
 }
 
 .myth-name {
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 15px;
   color: var(--ink);
   margin-bottom: 4px;
@@ -733,7 +733,7 @@
 /* ─── Leaflet overrides ───────────────────────────────────────────────────── */
 
 .leaflet-container {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-ui);
   background: var(--bg-map);
   overflow: visible; /* M-09/10 H-05: etiquetas no se cortan en bordes */
 }
@@ -785,7 +785,7 @@
 
 .drawer-header-title {
   flex: 1;
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 16px;
   color: var(--ink);
   white-space: nowrap;
@@ -829,13 +829,13 @@
   font-size: 12px;
   color: var(--gray);
   font-style: italic;
-  font-family: Georgia, serif;
+  font-family: var(--font);
 }
 
 .menu-last-text strong {
   font-size: 15px;
   color: var(--ink);
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-weight: 600;
 }
 
@@ -1221,7 +1221,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   outline: none;
   color: var(--ink);
   font-size: 14px;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   padding: 0;
   min-width: 0;
 }
@@ -1256,7 +1256,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   flex-wrap: wrap;
 }
 #map-title {
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 18px;
   color: var(--ink);
   letter-spacing: 0.02em;
@@ -1269,7 +1269,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   font-size: 13px;
   color: var(--gray);
   font-style: italic;
-  font-family: Georgia, serif;
+  font-family: var(--font);
   line-height: 1.4;
   margin-top: 2px;
 }
@@ -1311,7 +1311,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   border-radius: 6px;
   padding: 5px 6px;
   cursor: pointer;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
@@ -1356,7 +1356,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   border: none;
   border-radius: 14px;
   padding: 4px 12px;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -1380,7 +1380,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   background: none;
   border: none;
   padding: 6px 10px;
-  font-family: Georgia, serif;
+  font-family: var(--font);
   font-size: 14px;
   color: var(--ink);
   cursor: pointer;
@@ -1442,12 +1442,12 @@ button.menu-item-disabled:disabled { cursor: default; }
 .search-result-name {
   font-size: 15px;
   color: var(--ink);
-  font-family: Georgia, serif;
+  font-family: var(--font);
 }
 .search-result-tipo {
   font-size: 12px;
   color: var(--gray);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1467,7 +1467,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   background: var(--paper) !important;
   color: var(--ocre) !important;
   border-color: var(--beige) !important;
-  font-family: Georgia, serif !important;
+  font-family: var(--font) !important;
   font-size: 18px !important;
   font-weight: 400 !important;
   width: 28px !important;
@@ -1488,7 +1488,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   border-radius: 6px !important;
   color: var(--ink) !important;
   font-size: 12px;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   padding: 1px 7px !important;
   line-height: 14px !important;
   box-shadow: 0 1px 4px rgba(60, 48, 32, 0.16) !important;
@@ -1510,7 +1510,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   border: none !important;
   border-radius: 5px !important;
   font-size: 13px !important;
-  font-family: system-ui, sans-serif !important;
+  font-family: var(--font-ui) !important;
   padding: 3px 8px !important;
   box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
 }
@@ -1524,7 +1524,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   border-radius: 5px !important;
   font-size: 13px !important;
   font-weight: 500 !important;
-  font-family: system-ui, sans-serif !important;
+  font-family: var(--font-ui) !important;
   padding: 3px 9px !important;
   box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
 }
@@ -1550,7 +1550,7 @@ button.menu-item-disabled:disabled { cursor: default; }
 
 /* ─── Panel "Cómo explorar el mapa" ───────────────────────────────────────── */
 .cx-wrap { padding: 16px 16px 20px; }
-.cx-title { font-family: Georgia, serif; font-size: 18px; font-weight: 400; color: var(--ink); margin: 0 0 4px; }
+.cx-title { font-family: var(--font); font-size: 18px; font-weight: 400; color: var(--ink); margin: 0 0 4px; }
 .cx-sub { font-size: 14px; color: var(--gray); line-height: 1.5; margin: 0 0 14px; }
 .cx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .cx-step {
@@ -1588,7 +1588,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   min-height: 44px; padding: 0 16px;
   background: var(--ink); color: var(--paper);
   border: none; border-radius: 22px;
-  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 500;
+  font-family: var(--font-ui); font-size: 15px; font-weight: 500;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(60,48,32,0.30);
   transition: background 0.15s;
@@ -1615,7 +1615,7 @@ button.menu-item-disabled:disabled { cursor: default; }
 
 /* glosarios */
 .gl-intro {
-  font-family: Georgia, serif; font-size: 14px; line-height: 1.7;
+  font-family: var(--font); font-size: 14px; line-height: 1.7;
   color: var(--ink); margin: 0 0 8px;
 }
 
@@ -1651,7 +1651,7 @@ button.menu-item-disabled:disabled { cursor: default; }
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 0 18px; box-sizing: border-box;
   background: var(--terra); color: #fff; border-radius: 22px;
-  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  font-family: var(--font-ui); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
   box-shadow: 0 2px 8px rgba(60,48,32,0.30);
   transition: background 0.15s;
 }
