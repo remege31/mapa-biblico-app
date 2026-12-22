@@ -9,4 +9,3 @@ export const MAPA_BASE = {
 } as const
 
 export const BASE_URL = '/geo/base_mapa.json'
-export const TILES_ACTUAL_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'

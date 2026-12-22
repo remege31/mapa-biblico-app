@@ -16,8 +16,7 @@ Al cambiar lat/lng de un lugar: reclasificar con el criterio anterior y actualiz
 | Geolocalización base | OpenBible.info Bible Geocoding | CC BY 4.0 | OpenBible.info |
 | Contraste de coordenadas | Theographic Bible Metadata (R. Rouse, Viz.Bible); incluye OpenBible.info, Pelagios Recogito, Pleiades, GeoNames | CC BY-SA 4.0 (cada fuente original conserva su licencia) | Theographic Bible Metadata — Robert Rouse, Viz.Bible. Solo se usa para comparar; no se importan sus datos. |
 | Fronteras históricas | aourednik/historical-basemaps | GPL-3.0 (repo; sin licencia de datos separada) | — |
-| Mapa base (por defecto) | Natural Earth (tierra, lagos y ríos, recortados en `public/geo/base_mapa.json`) | Dominio público | «Mapa base: Natural Earth» |
-| Mapa actual (opcional) | Esri World Light Gray Base | Términos Esri | "Esri — HERE, DeLorme, MapmyIndia, © OpenStreetMap contributors" |
+| Mapa base | Natural Earth (tierra, lagos y ríos, recortados en `public/geo/base_mapa.json`) | Dominio público | «Mapa base: Natural Earth» |
 | Texto bíblico | NBJ (verificación de referencias, no se muestra su texto); enlaces de lectura a Bible Gateway: RVR1960 (es) — NIV (en) y NR06 (it) solo si se reactivan EN/IT, y entonces hay que acreditarlas | © editoriales | — |
 | Tradiciones | Sefaria (Midrash, Talmud); Altafsir (Ibn Kathir) | Sefaria: por obra · Altafsir: © Royal Aal al-Bayt Institute | — |
 

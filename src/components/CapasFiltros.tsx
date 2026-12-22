@@ -35,7 +35,7 @@ export function CapasFiltros({
   lang, open, onOpenChange,
   lugaresActive, onLugares, territoriosActive, onTerritorios, periodId,
   rutasActive, onRutas, naturalezaActive, onNaturaleza,
-  ocultos, onToggleSubtipo, mapaActual, onMapaActual,
+  ocultos, onToggleSubtipo,
 }: {
   lang: Lang
   open: boolean
@@ -46,7 +46,6 @@ export function CapasFiltros({
   naturalezaActive: boolean; onNaturaleza: () => void
   ocultos: SubtipoKey[]
   onToggleSubtipo: (k: SubtipoKey) => void
-  mapaActual: boolean; onMapaActual: () => void
 }) {
   const sinEpoca = periodId === 'todos'
   return (
@@ -86,13 +85,6 @@ export function CapasFiltros({
           {SUBTIPOS_LUGARES.map(k => (
             <FilaSubtipo key={k} lang={lang} clave={k} visible={!ocultos.includes(k)} capaActiva={lugaresActive} onToggle={onToggleSubtipo} />
           ))}
-
-          <div className="layers-sep" />
-          <button type="button" className={`layer-toggle${mapaActual ? ' on' : ''}`} aria-pressed={mapaActual}
-            onClick={onMapaActual} title={t(lang, 'base_modern_title')}>
-            <span className="lt-name">{t(lang, 'base_modern')}</span>
-            <Interruptor />
-          </button>
         </div>
       )}
       <button

@@ -6,7 +6,7 @@ import { useTerritoryLayer } from '../hooks/useTerritoryLayer'
 import { useMarkers } from '../hooks/useMarkers'
 import { useCharacterRoutes } from '../hooks/useCharacterRoutes'
 import { dataBase, type Lang } from '../data/lang'
-import { MAPA_BASE, BASE_URL, TILES_ACTUAL_URL } from '../data/mapaBase'
+import { MAPA_BASE, BASE_URL } from '../data/mapaBase'
 
 // Capa GeoJSON de territorio con acceso tipado a feature + setStyle
 type TerritorioLayer = L.Path & { feature?: { properties?: { NAME?: string } } }
@@ -36,8 +36,6 @@ interface MapViewProps {
   naturalezaActive?: boolean
   /* Subtipos de pin ocultos (Capas y filtros). */
   subtiposOcultos?: string[]
-  /* true: mapa base actual (países y ciudades, tiles Esri); false: mapa histórico liso */
-  mapaActual?: boolean
   /* Territorio elegido desde el índice o el buscador: el mapa se encuadra sobre él */
   focusTerritorio?: { nombreEN: string; n: number } | null
   lang?: Lang
@@ -61,7 +59,6 @@ export function MapView({
   lugaresActive = true,
   naturalezaActive = true,
   subtiposOcultos = [],
-  mapaActual = false,
   focusTerritorio = null,
   lang = 'es',
 }: MapViewProps) {
@@ -245,28 +242,6 @@ export function MapView({
     return () => window.clearInterval(id)
   }, [focusTerritorio])
 
-  /* "Mapa actual": muestra los tiles con países y ciudades modernos y oculta el mapa histórico */
-  const tilesActualRef = useRef<L.TileLayer | null>(null)
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map) return
-    const pane = map.getPane('basePane')
-    if (mapaActual) {
-      if (!tilesActualRef.current) {
-        tilesActualRef.current = L.tileLayer(TILES_ACTUAL_URL, {
-          attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; HERE, DeLorme, MapmyIndia, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-          maxZoom: 19,
-          maxNativeZoom: 16,
-        })
-      }
-      tilesActualRef.current.addTo(map)
-      if (pane) pane.style.display = 'none'
-    } else {
-      if (tilesActualRef.current) map.removeLayer(tilesActualRef.current)
-      if (pane) pane.style.display = ''
-    }
-  }, [mapaActual])
-
   // ─── Capas del mapa (hooks) ───────────────────────────────────────────────
   useTerritoryLayer({
     mapRef, requestIdRef, fadeOutTimeoutRef, fadeInTimeoutRef, pendingOldRef,
@@ -285,7 +260,7 @@ export function MapView({
   return (
     <div
       ref={containerRef}
-      style={{ width: '100%', height: '100%', background: mapaActual ? 'var(--bg-map)' : MAPA_BASE.sea }}
+      style={{ width: '100%', height: '100%', background: MAPA_BASE.sea }}
     />
   )
 }

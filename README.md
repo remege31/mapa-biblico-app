@@ -2,7 +2,7 @@
 
 Mapa web interactivo de los lugares del Antiguo y Nuevo Testamento. Cada lugar tiene su ficha con ubicación, periodos, personajes y pasajes bíblicos.
 
-**Producción:** https://mundobiblico-mapainteractivo.vercel.app
+**Producción:** https://mundobiblico.pages.dev
 
 ## Idiomas
 
@@ -30,7 +30,7 @@ Proyecto diseñado y dirigido por Rebeca Martínez, que decide qué se construye
 
 ## Cómo citar
 
-Martínez, R. (2026). Mundo Bíblico · Mapa interactivo [aplicación web]. mundobiblico-mapainteractivo.vercel.app
+Martínez, R. (2026). Mundo Bíblico · Mapa interactivo [aplicación web]. mundobiblico.pages.dev
 
 ## Licencias
 

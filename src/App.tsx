@@ -53,7 +53,7 @@ const WELCOME_SEEN_KEY = 'mapa-at:welcomeSeen:v1'
 type SavedView = Partial<{
   testamento: ModoTestamento; periodId: string
   territoriosActive: boolean; rutasActive: boolean; lugaresActive: boolean; naturalezaActive: boolean
-  subtiposOcultos: SubtipoKey[]; mapaActual: boolean
+  subtiposOcultos: SubtipoKey[]
 }>
 function readSavedView(): SavedView {
   try {
@@ -90,7 +90,6 @@ export default function App() {
     const v = readSavedView().subtiposOcultos
     return Array.isArray(v) ? v.filter(isSubtipoKey) : []
   })
-  const [mapaActual, setMapaActual] = useState(() => readSavedView().mapaActual === true)
   const [capasOpen, setCapasOpen] = useState(false)
   const [focusTerritorio, setFocusTerritorio] = useState<{ nombreEN: string; n: number } | null>(null)
   const lugaresRef = useRef<Lugar[]>([])
@@ -119,10 +118,10 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem(VIEW_STORAGE_KEY, JSON.stringify({
-        testamento, periodId, territoriosActive, rutasActive, lugaresActive, naturalezaActive, subtiposOcultos, mapaActual,
+        testamento, periodId, territoriosActive, rutasActive, lugaresActive, naturalezaActive, subtiposOcultos,
       }))
     } catch { /* almacenamiento no disponible — ignorar */ }
-  }, [testamento, periodId, territoriosActive, rutasActive, lugaresActive, naturalezaActive, subtiposOcultos, mapaActual])
+  }, [testamento, periodId, territoriosActive, rutasActive, lugaresActive, naturalezaActive, subtiposOcultos])
 
   /* vista actual (para apilarla en el historial al navegar a otra) */
   useEffect(() => {
@@ -210,7 +209,7 @@ export default function App() {
     setDrawerOpen(false); setMenuOpen(false); setActiveViajeIdx(0); setWelcomeFromMenu(false)
     setTestamento('ambos'); setPeriodId('todos')
     setTerritoriosActive(false); setRutasActive(false); setLugaresActive(true); setNaturalezaActive(true)
-    setSubtiposOcultos([]); setHistorial([]); setMapaActual(false)
+    setSubtiposOcultos([]); setHistorial([])
     try { localStorage.removeItem(VIEW_STORAGE_KEY) } catch { /* ignore */ }
   }
 
@@ -386,7 +385,7 @@ export default function App() {
   const showOverlay = menuOpen || (drawerOpen && isMobile && !window.matchMedia('(min-width: 769px)').matches)
   const drawerStyle = isMobile ? { top: 0 } : undefined /* móvil: drawer a altura completa; desktop: flotante vía CSS */
   /* T2c: hay filtros/capas fuera de su valor por defecto → mostrar Restablecer */
-  const hasActiveFilters = periodId !== 'todos' || testamento !== 'ambos' || territoriosActive || rutasActive || !lugaresActive || !naturalezaActive || subtiposOcultos.length > 0 || mapaActual
+  const hasActiveFilters = periodId !== 'todos' || testamento !== 'ambos' || territoriosActive || rutasActive || !lugaresActive || !naturalezaActive || subtiposOcultos.length > 0
 
   return (
     <div id="app" className={(!isMobile && !panelCollapsed) ? 'panel-open' : ''} data-guia={guia ?? undefined}>
@@ -491,7 +490,6 @@ export default function App() {
           naturalezaActive={naturalezaActive} onNaturaleza={() => setNaturalezaActive(a => !a)}
           ocultos={subtiposOcultos}
           onToggleSubtipo={toggleSubtipo}
-          mapaActual={mapaActual} onMapaActual={() => setMapaActual(a => !a)}
         />
       </div>
 
@@ -522,7 +520,6 @@ export default function App() {
             lugaresActive={lugaresActive}
             naturalezaActive={naturalezaActive}
             subtiposOcultos={subtiposOcultos}
-            mapaActual={mapaActual}
             focusTerritorio={focusTerritorio}
             lang={lang}
           />

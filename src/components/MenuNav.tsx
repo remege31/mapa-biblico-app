@@ -49,8 +49,6 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
     ], coordsNote],
     [t(lang, 'src_basemap'), [
       { text: 'Natural Earth — mapa base histórico (dominio público)', url: 'https://www.naturalearthdata.com/' },
-      { text: 'Mapa actual (opcional): Tiles © Esri — HERE, DeLorme, MapmyIndia, © OpenStreetMap contributors', url: 'https://www.esri.com/' },
-      { text: 'OpenStreetMap (ODbL)', url: 'https://www.openstreetmap.org/copyright' },
     ]],
     [t(lang, 'src_carto'), [
       { text: 'historical-basemaps — André Ourednik (GPL-3.0)', url: 'https://github.com/aourednik/historical-basemaps' },
