@@ -2,14 +2,26 @@ import { useEffect } from 'react'
 import type { RefObject } from 'react'
 import L from 'leaflet'
 import type { Lugar, ModoTestamento } from '../types/lugar'
-import { makeIcon } from '../components/mapIcons'
+import { hitSize, hitTarget, nearestPin, pinesJuntos, syncTabbable } from '../components/pinHit'
+import { LabelLayout, textWidth } from '../components/labelLayout'
+import { makeIcon, pinMetrics, LABEL_FONT } from '../components/mapIcons'
 import { hasAT, hasNT } from '../components/mapFilters'
 import { subtipoDe } from '../data/subtipos'
+
+/* zoom a partir del cual aparece cada jerarquía (los primarios, siempre) */
+const ZOOM_MINIMO: Record<string, number> = { secundario: 6, terciario: 8, sublugar: 10, monte: 8, agua_mayor: 7, agua_menor: 9 }
+
+const puntoDe = (map: L.Map, l: Lugar) => {
+  const p = map.latLngToContainerPoint([l.lat, l.lng])
+  return { x: p.x, y: p.y }
+}
 
 export function useMarkers(opts: {
   mapRef: RefObject<L.Map | null>
   markersRef: RefObject<Map<string, L.Marker>>
   cbRef: RefObject<(lugar: Lugar) => void>
+  /* clic sobre varios pines que comparten sitio */
+  onVariosRef: RefObject<(lugares: Lugar[]) => void>
   setShowHint: (value: boolean) => void
   lugares: Lugar[]
   lugaresActive: boolean
@@ -24,7 +36,7 @@ export function useMarkers(opts: {
   subtiposOcultos: string[]
 }) {
   const {
-    mapRef, markersRef, cbRef, setShowHint,
+    mapRef, markersRef, cbRef, onVariosRef, setShowHint,
     lugares, lugaresActive, naturalezaActive, territoriosActive, testamento, selectedId, showHint, periodId, zoom, subtiposOcultos,
   } = opts
   const ocultosKey = subtiposOcultos.join(',')
@@ -79,21 +91,32 @@ export function useMarkers(opts: {
       return (ORDEN[ja] ?? 2) - (ORDEN[jb] ?? 2)
     })
 
-    // Pins ya procesados con su posición en pantalla
-    const placedPins: Array<{ x: number; y: number }> = []
-    const MIN_DIST = 64 // H-01/03: píxeles mínimos entre pins para mostrar label
+    const esAtenuado = (l: Lugar) =>
+      periodId !== 'todos' && !(l.periodos_at ?? []).includes(periodId) && l.id !== selectedId
+    const esOcultoPorZoom = (l: Lugar) => {
+      if (l.id === selectedId) return false
+      const jerarquia = l.jerarquia_pin ?? 'primario'
+      return zoom < (ZOOM_MINIMO[jerarquia] ?? 0)
+    }
+    /* pines que se pueden pulsar ahora mismo: de ellos sale la zona de clic */
+    const pulsables = sorted.filter(l => !esOcultoPorZoom(l) && !esAtenuado(l))
+    const puntos = pulsables.map(l => ({ id: l.id, ...puntoDe(map, l) }))
+    const objetivo = hitTarget()
+    const etiquetas = new LabelLayout(pulsables.map(l => ({ id: l.id, ...puntoDe(map, l), r: pinMetrics(l, zoom, l.id === selectedId).r })))
+
+    /* los lugares menores solo llevan nombre si tienen aire alrededor (el resto, si cabe) */
+    const AIRE = 64
+    const colocados: { x: number; y: number }[] = []
 
     sorted.forEach(lugar => {
       const isJerusalen = lugar.id === 'jerusalen'
       const showPulse = isJerusalen && showHint
       const showTooltip = isJerusalen && showHint
 
-      const periodosAt: string[] = lugar.periodos_at ?? []
-      const dimmed = periodId !== 'todos' && !periodosAt.includes(periodId) && lugar.id !== selectedId
+      const dimmed = esAtenuado(lugar)
       const jerarquia = lugar.jerarquia_pin ?? 'primario'
-      const hiddenByZoom = (jerarquia === 'secundario' && zoom < 6) || (jerarquia === 'terciario' && zoom < 8) || (jerarquia === 'sublugar' && zoom < 10) || (jerarquia === 'monte' && zoom < 8) || (jerarquia === 'agua_mayor' && zoom < 7) || (jerarquia === 'agua_menor' && zoom < 9)
 
-      if (hiddenByZoom && lugar.id !== selectedId) {
+      if (esOcultoPorZoom(lugar)) {
         const existing = markersRef.current.get(lugar.id)
         if (existing) {
           map.removeLayer(existing)
@@ -104,19 +127,18 @@ export function useMarkers(opts: {
 
       const pt = map.latLngToContainerPoint([lugar.lat, lugar.lng])
 
-      /* T5: el anti-colisión ahora aplica también a los primarios (antes
-         exentos). Jerusalén y el seleccionado son ancla: nunca ocultan su
-         label. El resto oculta el label si se solapa con un pin ya colocado
-         de mayor prioridad; el punto permanece (nombre en hover). */
+      /* Jerusalén y el seleccionado son ancla: nunca pierden su etiqueta. */
       const isAnchor = isJerusalen || lugar.id === selectedId
-      const colisiona = !dimmed && !isAnchor && placedPins.some(p => {
-        const dx = pt.x - p.x
-        const dy = pt.y - p.y
-        return Math.sqrt(dx * dx + dy * dy) < MIN_DIST
-      })
-      if (!dimmed) placedPins.push({ x: pt.x, y: pt.y })
+      const m = pinMetrics(lugar, zoom, lugar.id === selectedId)
+      const menor = !isAnchor && jerarquia !== 'primario' && jerarquia !== 'secundario'
+      const sinAire = menor && colocados.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < AIRE)
+      if (!dimmed) colocados.push({ x: pt.x, y: pt.y })
+      const labelPos = dimmed || sinAire ? null : etiquetas.place(
+        { id: lugar.id, x: pt.x, y: pt.y, r: m.r },
+        textWidth(m.label, `500 ${m.labelSize}px ${LABEL_FONT}`), m.labelSize * 1.2, m.gap, m.gap + 2, isAnchor)
 
-      const icon = makeIcon(lugar, lugar.id === selectedId, zoom, showPulse, showTooltip, dimmed, colisiona)
+      const icon = makeIcon(lugar, lugar.id === selectedId, zoom, showPulse, showTooltip, dimmed, labelPos,
+        hitSize({ id: lugar.id, x: pt.x, y: pt.y }, puntos, objetivo))
 
       const existing = markersRef.current.get(lugar.id)
       if (existing) {
@@ -127,13 +149,20 @@ export function useMarkers(opts: {
       const isSelected = lugar.id === selectedId
       const marker = L.marker([lugar.lat, lugar.lng], {
         icon,
+        keyboard: false, // el pin ya trae su propio botón (tabindex, nombre, Intro/espacio): una sola parada de Tab
         zIndexOffset: isSelected ? 2000 : jerarquia === 'primario' ? 1000 : jerarquia === 'secundario' ? 500 : 100,
       })
 
       if (!dimmed) {
-        marker.on('click', () => {
-          if (isJerusalen && showHint) setShowHint(false)
-          cbRef.current(lugar)
+        marker.on('click', e => {
+          const id = nearestPin(map, e.originalEvent, lugar.id, pulsables)
+          const elegido = pulsables.find(l => l.id === id) ?? lugar
+          if (elegido.id === 'jerusalen' && showHint) setShowHint(false)
+          /* con teclado cada pin tiene su propia parada: se abre directamente */
+          const conPuntero = e.originalEvent.clientX || e.originalEvent.clientY
+          const juntos = conPuntero ? pinesJuntos(map, elegido, pulsables) : [elegido]
+          if (juntos.length > 1) onVariosRef.current(juntos)
+          else cbRef.current(elegido)
         })
       }
 
@@ -147,5 +176,10 @@ export function useMarkers(opts: {
       }
       markersRef.current.set(lugar.id, marker)
     })
+
+    const sync = () => syncTabbable(map)
+    sync()
+    map.on('moveend', sync)
+    return () => { map.off('moveend', sync) }
   }, [lugares, selectedId, zoom, showHint, periodId, testamento, lugaresActive, naturalezaActive, territoriosActive, ocultosKey])
 }

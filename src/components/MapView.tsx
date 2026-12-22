@@ -6,6 +6,7 @@ import { useTerritoryLayer } from '../hooks/useTerritoryLayer'
 import { useMarkers } from '../hooks/useMarkers'
 import { useCharacterRoutes } from '../hooks/useCharacterRoutes'
 import { dataBase, type Lang } from '../data/lang'
+import { t } from '../data/ui'
 import { MAPA_BASE, BASE_URL } from '../data/mapaBase'
 
 // Capa GeoJSON de territorio con acceso tipado a feature + setStyle
@@ -16,6 +17,7 @@ type TerritorioLayer = L.Path & { feature?: { properties?: { NAME?: string } } }
 interface MapViewProps {
   flyToTarget?: {lat: number, lng: number, zoom?: number} | null
   onSelectLugar: (lugar: Lugar) => void
+  onElegirLugar: (lugares: Lugar[]) => void
   onSelectRuta?: (ruta: RutaSeleccionada) => void
   onSelectTerritorio?: (t: TerritorioSeleccionado) => void
   onMapReady?: (map: L.Map) => void
@@ -44,6 +46,7 @@ interface MapViewProps {
 export function MapView({
   flyToTarget,
   onSelectLugar,
+  onElegirLugar,
   onSelectRuta,
   onSelectTerritorio,
   onMapReady,
@@ -67,6 +70,7 @@ export function MapView({
   const markersRef = useRef(new Map<string, L.Marker>())
   const territoriosLayerRef = useRef<L.GeoJSON | null>(null)
   const onSelectRutaRef = useRef(onSelectRuta)
+  const zoomTitles = useRef({ zoomInTitle: t(lang, 'zoom_in'), zoomOutTitle: t(lang, 'zoom_out') })
   useEffect(() => { onSelectRutaRef.current = onSelectRuta }, [onSelectRuta])
   const onMapReadyRef = useRef(onMapReady)
   useEffect(() => { onMapReadyRef.current = onMapReady }, [onMapReady])
@@ -102,6 +106,8 @@ export function MapView({
   const [showHint, setShowHint] = useState(() => window.innerWidth < 769)
 
   useEffect(() => { cbRef.current = onSelectLugar }, [onSelectLugar])
+  const onVariosRef = useRef(onElegirLugar)
+  useEffect(() => { onVariosRef.current = onElegirLugar }, [onElegirLugar])
 
   /* T6: offset del panel leído por ref para no re-disparar el flyTo al
      abrir/cerrar el panel */
@@ -170,7 +176,7 @@ export function MapView({
        así que el último añadido queda arriba. Para que la escala quede DEBAJO
        de los botones, añadimos primero la escala y luego el zoom. */
     L.control.scale({ position: 'bottomright', imperial: false, maxWidth: 120 }).addTo(map)
-    L.control.zoom({ position: 'bottomright' }).addTo(map)
+    L.control.zoom({ position: 'bottomright', ...zoomTitles.current }).addTo(map)
 
     /* Mapa base histórico: tierra, lagos y ríos de Natural Earth en un panel
        propio bajo los pines. El mar es el color de fondo del contenedor. */
@@ -249,7 +255,7 @@ export function MapView({
     territoriosActive, periodId, zoom, lang,
   })
   useMarkers({
-    mapRef, markersRef, cbRef, setShowHint,
+    mapRef, markersRef, cbRef, onVariosRef, setShowHint,
     lugares, lugaresActive, naturalezaActive, territoriosActive, testamento, selectedId, showHint, periodId, zoom, subtiposOcultos,
   })
   useCharacterRoutes({

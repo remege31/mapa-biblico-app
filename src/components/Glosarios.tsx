@@ -33,7 +33,7 @@ export function Glosarios({ lugares, onSelectLugar, lang, activoLugarId }: {
                   <span className={`lg-ico lg-${def.shape}`} style={{ background: def.color }} aria-hidden="true" />
                   {t(lang, `gl_${k}_t`)} <span className="idx-count">{items.length}</span>
                 </span>
-                <span className={`acc-ch${open ? ' open' : ''}`}>▼</span>
+                <span className={`acc-ch${open ? ' open' : ''}`} aria-hidden="true">▼</span>
               </button>
               {open && (
                 <div className="acc-body">

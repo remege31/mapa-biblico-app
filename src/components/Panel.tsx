@@ -70,7 +70,7 @@ function ContentSections({
 export function Panel({ lugar, testamento, onClose, onBack, lang }: {
   lugar: Lugar; testamento: ModoTestamento; onClose: () => void; onBack?: () => void; lang: Lang
 }) {
-  const [openAcc, setOpenAcc] = useState(-1)
+  const [openAcc, setOpenAcc] = useState(0) /* la ficha entra con «Lugar» abierto */
   const [showFade, setShowFade] = useState(false)
   const bodyRef = useRef<HTMLDivElement>(null)
 
@@ -130,10 +130,10 @@ export function Panel({ lugar, testamento, onClose, onBack, lang }: {
             </div>
           </>)}
           {lugar.jerarquia_pin === 'sublugar' && (
-            <p style={{ fontSize: '11px', color: 'var(--gray)', marginTop: '12px', fontStyle: 'italic' }}>{t(lang, 'nota_sublugar')}</p>
+            <p style={{ fontSize: '12px', color: 'var(--gray)', marginTop: '12px', fontStyle: 'italic' }}>{t(lang, 'nota_sublugar')}</p>
           )}
           {lugar.id === 'rephidim' && (
-            <p style={{ fontSize: '11px', color: 'var(--gray)', marginTop: '12px', fontStyle: 'italic' }}>{t(lang, 'nota_rephidim')}</p>
+            <p style={{ fontSize: '12px', color: 'var(--gray)', marginTop: '12px', fontStyle: 'italic' }}>{t(lang, 'nota_rephidim')}</p>
           )}
         </Acc>
 

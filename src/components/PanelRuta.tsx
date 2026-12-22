@@ -5,6 +5,7 @@ import type { Lang } from '../data/lang'
 import { t, LangContext, periodName, periodRange } from '../data/ui'
 import { esCitaBiblica, refHref } from '../data/refs'
 import { DrawerHeader } from './InfoCards'
+import { textoLegible, FONDOS_FICHA } from '../utils/contraste'
 
 export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activeViajeIdx, onNavigateViaje, lang }: {
   ruta: RutaSeleccionada
@@ -40,6 +41,9 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
   const totalKmRound = Math.round(totalKm / 10) * 10
   const kmTitle = t(lang, 'km_title')
 
+  /* texto en el color de la ruta, oscurecido lo justo para leerse sobre la ficha */
+  const colorTexto = textoLegible(ruta.color, FONDOS_FICHA)
+
   return (
     <LangContext.Provider value={lang}>
     <>
@@ -51,7 +55,7 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
         <div className="person-head" style={{ paddingBottom: 12, borderBottom: '1px solid var(--divider, #e8e2d8)', marginBottom: 0 }}>
           <div>
             <div className="pname">{ruta.nombre}</div>
-            <div className="prole" style={{ color: ruta.color }}>{ruta.rol}{ruta.rol && ruta.periodo ? ' · ' : ''}{periodName(lang, ruta.periodo)}</div>
+            <div className="prole" style={{ color: colorTexto }}>{ruta.rol}{ruta.rol && ruta.periodo ? ' · ' : ''}{periodName(lang, ruta.periodo)}</div>
             {periodRange(lang, ruta.periodo) && <div style={{ fontSize: 12, color: 'var(--gray)', marginTop: 2 }}>{periodRange(lang, ruta.periodo)}</div>}
           </div>
         </div>
@@ -70,7 +74,7 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
             padding: '10px 14px', borderBottom: '1px solid var(--divider, #e8e2d8)',
             background: 'var(--surface-1, #F0EBE2)',
           }}>
-            <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--gray)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 4 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--gray)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 4 }}>
               {t(lang, 'journey').toUpperCase()} {activeViajeIdx + 1} {t(lang, 'of_word').toUpperCase()} {viajes.length}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -79,10 +83,10 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
               </div>
               <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
                 <button
-                  onClick={() => onNavigateViaje(Math.max(0, activeViajeIdx - 1))}
+                  aria-label={t(lang, 'prev_journey')} onClick={() => onNavigateViaje(Math.max(0, activeViajeIdx - 1))}
                   disabled={activeViajeIdx === 0}
                   style={{
-                    width: 26, height: 26, borderRadius: 6,
+                    width: 32, height: 32, borderRadius: 6,
                     border: '1px solid var(--divider, #e8e2d8)',
                     background: 'var(--surface-2, #FAF5EE)',
                     cursor: activeViajeIdx === 0 ? 'default' : 'pointer',
@@ -91,10 +95,10 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
                   }}
                 >←</button>
                 <button
-                  onClick={() => onNavigateViaje(Math.min(viajes.length - 1, activeViajeIdx + 1))}
+                  aria-label={t(lang, 'next_journey')} onClick={() => onNavigateViaje(Math.min(viajes.length - 1, activeViajeIdx + 1))}
                   disabled={activeViajeIdx === viajes.length - 1}
                   style={{
-                    width: 26, height: 26, borderRadius: 6,
+                    width: 32, height: 32, borderRadius: 6,
                     border: '1px solid var(--divider, #e8e2d8)',
                     background: 'var(--surface-2, #FAF5EE)',
                     cursor: activeViajeIdx === viajes.length - 1 ? 'default' : 'pointer',
@@ -106,19 +110,12 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
             </div>
             {/* Dots de progreso */}
             <div style={{ display: 'flex', gap: 4, justifyContent: 'center', marginTop: 7 }}>
-              {viajes.map((_v, i) => (
-                <button
-                  key={i}
-                  onClick={() => onNavigateViaje(i)}
-                  style={{
-                    width: i === activeViajeIdx ? 14 : 5,
-                    height: 5, borderRadius: 3,
-                    background: i === activeViajeIdx ? ruta.color : 'var(--divider, #e8e2d8)',
-                    border: 'none', padding: 0, cursor: 'pointer',
-                    transition: 'width 0.2s, background 0.2s',
-                  }}
-                />
-              ))}
+              {viajes.map((v, i) => (
+                  <button key={i} type="button" className="journey-dot" onClick={() => onNavigateViaje(i)}
+                    aria-label={`${t(lang, 'journey')} ${i + 1} ${t(lang, 'of_word')} ${viajes.length}: ${v.nombre}`} aria-current={i === activeViajeIdx ? 'true' : undefined}>
+                    <span style={{ width: i === activeViajeIdx ? 16 : 8, background: i === activeViajeIdx ? ruta.color : undefined }} />
+                  </button>
+                ))}
             </div>
           </div>
         )}
@@ -151,13 +148,13 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
                   background: ruta.color, border: `2px solid ${ruta.color}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{i + 1}</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{i + 1}</span>
                 </div>
 
                 {lugar ? (
                   <button onClick={() => onSelectLugar(lugar)} style={{
                     background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                    fontSize: 15, fontWeight: 600, color: ruta.color,
+                    fontSize: 15, fontWeight: 600, color: colorTexto,
                     textDecoration: 'underline', textDecorationColor: `${ruta.color}44`,
                     textUnderlineOffset: '2px', textAlign: 'left', fontFamily: 'inherit',
                   }}>
@@ -172,9 +169,8 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
                 {lugar && (
                   <button onClick={() => onSelectLugar(lugar)} style={{
                     background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                    fontSize: 13, color: ruta.color, fontFamily: 'inherit',
+                    fontSize: 13, color: colorTexto, fontFamily: 'inherit',
                     marginTop: 4, display: 'flex', alignItems: 'center', gap: 3,
-                    opacity: truncated ? 1 : 0.7,
                   }}>
                     {truncated ? t(lang, 'leer_mas') : t(lang, 'ver_lugar')}
                   </button>
@@ -182,7 +178,7 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
 
                 {/* T4.1: km al siguiente tramo (aproximado) */}
                 {!isLast && segKm[i] != null && (
-                  <div title={kmTitle} style={{ fontSize: 11, color: 'var(--gray)', marginTop: 8, letterSpacing: '0.02em' }}>
+                  <div title={kmTitle} style={{ fontSize: 12, color: 'var(--gray)', marginTop: 8, letterSpacing: '0.02em' }}>
                     ≈ {Math.max(5, Math.round((segKm[i] as number) / 5) * 5)} km
                   </div>
                 )}

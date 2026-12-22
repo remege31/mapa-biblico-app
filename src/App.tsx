@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react'
 import { MapView } from './components/MapView'
 import { PanelBienvenida } from './components/PanelBienvenida'
+import { PanelElegir } from './components/PanelElegir'
 import { CapasFiltros } from './components/CapasFiltros'
 import { subtipoDe, isSubtipoKey, type SubtipoKey } from './data/subtipos'
 import { Timeline } from './components/Timeline'
@@ -30,7 +31,12 @@ import {
   HamburgerIcon,
   DrawerHeader,
 } from './components/InfoCards'
+import { useIsMobile } from './hooks/useIsMobile'
+import { useFocoPanel } from './hooks/useFocoPanel'
 import './App.css'
+
+/* búsqueda sin distinguir tildes ni mayúsculas */
+const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 type SearchResult =
   | { kind: 'lugar'; data: Lugar }
@@ -42,9 +48,10 @@ type Vista =
   | { kind: 'lugar'; lugar: Lugar }
   | { kind: 'ruta'; ruta: RutaSeleccionada; viajeIdx: number }
   | { kind: 'territorio'; territorio: TerritorioSeleccionado }
+  | { kind: 'elegir'; lugares: Lugar[] }
   | { kind: 'menu' }
   | { kind: 'bienvenida' }
-const vistaId = (v: Vista) => v.kind === 'lugar' ? v.lugar.id : v.kind === 'ruta' ? v.ruta.personajeId : v.kind === 'territorio' ? v.territorio.nombreEN : v.kind
+const vistaId = (v: Vista) => v.kind === 'lugar' ? v.lugar.id : v.kind === 'ruta' ? v.ruta.personajeId : v.kind === 'territorio' ? v.territorio.nombreEN : v.kind === 'elegir' ? v.lugares.map(l => l.id).join() : v.kind
 
 /* T2b: persistencia de capas + filtros en el navegador. Solo capas y filtros;
    nunca la selección. Fallback limpio si el dato falta o está corrupto. */
@@ -68,6 +75,7 @@ export default function App() {
   const [selected, setSelected] = useState<Lugar | null>(null)
   const [selectedRuta, setSelectedRuta] = useState<RutaSeleccionada | null>(null)
   const [selectedTerritorio, setSelectedTerritorio] = useState<TerritorioSeleccionado | null>(null)
+  const [opciones, setOpciones] = useState<Lugar[] | null>(null) /* lugares que comparten sitio en el mapa: se pregunta cuál abrir */
   const [activeViajeIdx, setActiveViajeIdx] = useState(0)
   /* T2b: estado inicial restaurado desde localStorage (capas + filtros) */
   const [testamento, setTestamento] = useState<ModoTestamento>(() => readSavedView().testamento ?? 'ambos')
@@ -80,6 +88,7 @@ export default function App() {
     try { return !localStorage.getItem(WELCOME_SEEN_KEY) } catch { return false }
   })
   const [panelCollapsed, setPanelCollapsed] = useState(false)
+  const isMobile = useIsMobile()
   const [menuOpen, setMenuOpen] = useState(false)
   const [welcomeFromMenu, setWelcomeFromMenu] = useState(false) /* QA: bienvenida abierta desde "Cómo usar el mapa" */
   const [territoriosActive, setTerritoriosActive] = useState(() => readSavedView().territoriosActive ?? false)
@@ -129,8 +138,9 @@ export default function App() {
       : selectedRuta ? { kind: 'ruta', ruta: selectedRuta, viajeIdx: activeViajeIdx }
       : selectedTerritorio ? { kind: 'territorio', territorio: selectedTerritorio }
       : selected ? { kind: 'lugar', lugar: selected }
+      : opciones ? { kind: 'elegir', lugares: opciones }
       : { kind: 'bienvenida' }
-  }, [menuOpen, selected, selectedRuta, selectedTerritorio, activeViajeIdx])
+  }, [menuOpen, selected, selectedRuta, selectedTerritorio, opciones, activeViajeIdx])
 
   useEffect(() => { saveLang(lang); setCurrentLang(lang) }, [lang])
 
@@ -140,6 +150,7 @@ export default function App() {
     try { localStorage.setItem(WELCOME_SEEN_KEY, '1') } catch { /* almacenamiento no disponible */ }
   }, [])
   const [searchQuery, setSearchQuery] = useState("")
+  const [activeOpt, setActiveOpt] = useState(0)
   const [lugares, setLugares] = useState<import("./types/lugar").Lugar[]>([])
   const [flyToTarget, setFlyToTarget] = useState<{lat: number, lng: number, zoom?: number} | null>(null)
   useEffect(() => { lugaresRef.current = lugares }, [lugares])
@@ -179,6 +190,17 @@ export default function App() {
     setPanelCollapsed(false)
   }, [apilarVista])
 
+  const handleElegir = useCallback((juntos: Lugar[]) => {
+    apilarVista({ kind: 'elegir', lugares: juntos })
+    setOpciones(juntos)
+    setSelected(null)
+    setSelectedRuta(null)
+    setSelectedTerritorio(null)
+    setMenuOpen(false)
+    setDrawerOpen(true)
+    setPanelCollapsed(false)
+  }, [apilarVista])
+
   const handleSelectRuta = useCallback((ruta: RutaSeleccionada) => {
     apilarVista({ kind: 'ruta', ruta, viajeIdx: ruta.viajeIdx ?? 0 })
     setSelectedRuta(ruta)
@@ -200,11 +222,35 @@ export default function App() {
     setPanelCollapsed(false)
   }, [apilarVista])
 
-  const closeAll = () => { setHistorial([]); setDrawerOpen(false); setMenuOpen(false); setSelectedRuta(null); setSelectedTerritorio(null); setActiveViajeIdx(0); setWelcomeFromMenu(false) }
+  const panelVisible = menuOpen || (isMobile ? drawerOpen : !panelCollapsed)
+  const vista = menuOpen ? 'menu'
+    : selectedRuta ? `ruta:${selectedRuta.personajeId}`
+    : selectedTerritorio ? `territorio:${selectedTerritorio.nombreEN}`
+    : selected ? `lugar:${selected.id}`
+    : opciones ? `elegir:${opciones.map(l => l.id).join()}`
+    : 'bienvenida'
+  /* «Cómo explorar» en móvil: hoja inferior no modal, con el mapa a la vista */
+  const hojaInicio = isMobile && !selected && !selectedRuta && !selectedTerritorio
+  const devolverFoco = useFocoPanel({
+    visible: panelVisible,
+    vista,
+    lugarId: selected?.id,
+    modalId: menuOpen ? 'menu-drawer' : isMobile && drawerOpen && !hojaInicio ? 'panel' : null,
+    hayBusqueda: searchQuery.length > 0,
+    onVaciarBusqueda: () => setSearchQuery(''),
+    onCerrar: () => {
+      if (menuOpen) { devolverFoco(); setMenuOpen(false) }
+      else if (isMobile) closeAll()
+      else { devolverFoco(); setPanelCollapsed(true) }
+    },
+  })
+
+  const closeAll = () => { devolverFoco(); setOpciones(null); setHistorial([]); setDrawerOpen(false); setMenuOpen(false); setSelectedRuta(null); setSelectedTerritorio(null); setActiveViajeIdx(0); setWelcomeFromMenu(false) }
 
   /* T2c: volver a la vista por defecto — limpia capas, filtros y selección,
      y borra el estado persistido. */
   const resetView = () => {
+    setOpciones(null)
     setSelected(null); setSelectedRuta(null); setSelectedTerritorio(null)
     setDrawerOpen(false); setMenuOpen(false); setActiveViajeIdx(0); setWelcomeFromMenu(false)
     setTestamento('ambos'); setPeriodId('todos')
@@ -244,18 +290,18 @@ export default function App() {
     return result.sort((a, b) => a.nombre.localeCompare(b.nombre))
   }, [lugares])
 
-  const q = searchQuery.toLowerCase()
-  const searchResults: SearchResult[] = searchQuery.length >= 2 ? [
+  const q = norm(searchQuery.trim())
+  const searchResults: SearchResult[] = q.length >= 2 ? [
     ...lugares
-      .filter(l => l.nombre.toLowerCase().includes(q))
+      .filter(l => norm(l.nombre).includes(q))
       .slice(0, 4)
       .map(l => ({ kind: 'lugar' as const, data: l })),
     ...rutasIndex
-      .filter(r => r.nombre.toLowerCase().includes(q))
+      .filter(r => norm(r.nombre).includes(q))
       .slice(0, 3)
       .map(r => ({ kind: 'ruta' as const, data: r })),
     ...TERRITORY_SEARCH_LIST
-      .filter(t => t.nombreES.toLowerCase().includes(q) || t.nombreEN.toLowerCase().includes(q))
+      .filter(t => norm(t.nombreES).includes(q) || norm(t.nombreEN).includes(q))
       .slice(0, 2)
       .map(t => ({ kind: 'territorio' as const, nombreES: t.nombreES, nombreEN: t.nombreEN })),
   ].slice(0, 8) : []
@@ -292,6 +338,13 @@ export default function App() {
     })
   }, [periodId, handleSelectTerritorio])
 
+  const elegirResultado = (r: SearchResult) => {
+    if (r.kind === 'lugar') handleSelect(r.data)
+    else if (r.kind === 'ruta') handleSearchSelectRuta(r.data)
+    else handleSearchSelectTerritorio(r.nombreEN, r.nombreES)
+    setSearchQuery('')
+  }
+
   /* "←": regresa a la vista anterior sin volver a apilarla */
   const volver = useCallback(() => {
     const prev = historial[historial.length - 1]
@@ -306,6 +359,7 @@ export default function App() {
     setMenuOpen(false)
     setWelcomeFromMenu(false)
     setSelected(null); setSelectedRuta(null); setSelectedTerritorio(null)
+    setOpciones(destino.kind === 'elegir' ? destino.lugares : null)
     if (destino.kind === 'lugar') {
       setSelected(destino.lugar)
       if (destino.lugar.lat && destino.lugar.lng) setFlyToTarget({ lat: destino.lugar.lat, lng: destino.lugar.lng })
@@ -337,7 +391,6 @@ export default function App() {
     setDrawerOpen(true)
     setPanelCollapsed(false)
   }
-  const isMobile = window.innerWidth < 769
   const postExilioRef = useRef<HTMLButtonElement>(null)
 
   /* Acciones de los botones del panel "Cómo explorar el mapa" */
@@ -382,19 +435,19 @@ export default function App() {
     return false
   }
 
-  const showOverlay = menuOpen || (drawerOpen && isMobile && !window.matchMedia('(min-width: 769px)').matches)
+  const showOverlay = menuOpen || (drawerOpen && isMobile && !hojaInicio)
   const drawerStyle = isMobile ? { top: 0 } : undefined /* móvil: drawer a altura completa; desktop: flotante vía CSS */
   /* T2c: hay filtros/capas fuera de su valor por defecto → mostrar Restablecer */
   const hasActiveFilters = periodId !== 'todos' || testamento !== 'ambos' || territoriosActive || rutasActive || !lugaresActive || !naturalezaActive || subtiposOcultos.length > 0
 
   return (
-    <div id="app" className={(!isMobile && !panelCollapsed) ? 'panel-open' : ''} data-guia={guia ?? undefined}>
+    <main id="app" className={(!isMobile && !panelCollapsed) ? 'panel-open' : ''} data-guia={guia ?? undefined}>
       {/* T2a: controles flotantes sobre el mapa full-screen */}
       {/* título del mapa: esquina superior izquierda */}
       <div id="map-ctl-tl" className="map-ctl">
         <div id="map-title-card">
           <div id="map-title-line">
-            <span id="map-title">{t(lang, 'app_title')}</span>
+            <h1 id="map-title">{t(lang, 'app_title')}</h1>
           </div>
           <div id="map-title-tag">{t(lang, 'map_tag')}</div>
         </div>
@@ -429,43 +482,54 @@ export default function App() {
           <input
             id="topbar-search-input"
             type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={searchResults.length > 0}
+            aria-controls="search-dropdown"
+            aria-activedescendant={searchResults.length > 0 ? `search-opt-${Math.min(activeOpt, searchResults.length - 1)}` : undefined}
             placeholder={t(lang, 'search_ph')}
             value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
+            onChange={e => { setSearchQuery(e.target.value); setActiveOpt(0) }}
             onKeyDown={e => {
-              if (e.key === "Enter" && searchResults.length > 0) {
-                const first = searchResults[0]
-                if (first.kind === 'lugar') { handleSelect(first.data); setSearchQuery("") }
-                else if (first.kind === 'ruta') { handleSearchSelectRuta(first.data); setSearchQuery("") }
-                else if (first.kind === 'territorio') { handleSearchSelectTerritorio(first.nombreEN, first.nombreES); setSearchQuery("") }
-              }
+              if (searchResults.length === 0) return
+              const last = searchResults.length - 1
+              const cur = Math.min(activeOpt, last)
+              if (e.key === 'ArrowDown') { e.preventDefault(); setActiveOpt(cur >= last ? 0 : cur + 1) }
+              else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveOpt(cur <= 0 ? last : cur - 1) }
+              else if (e.key === 'Enter') { e.preventDefault(); elegirResultado(searchResults[cur]) }
             }}
             aria-label={t(lang, 'search_aria')}
           />
+          <div className="sr-only" aria-live="polite">
+            {q.length >= 2 ? (searchResults.length > 0 ? `${searchResults.length} ${t(lang, 'search_count')}` : t(lang, 'search_empty')) : ''}
+          </div>
           {searchResults.length > 0 && (
-            <div id="search-dropdown">
+            <div id="search-dropdown" role="listbox" aria-label={t(lang, 'search_aria')}>
               {searchResults.map((r, i) => {
-                if (r.kind === 'lugar') return (
-                  <button key={r.data.id} className={`search-result${r.data.id === selected?.id ? ' is-active' : ''}`} onClick={() => { handleSelect(r.data); setSearchQuery("") }}>
-                    <span className="search-result-name">{r.data.nombre}</span>
-                    <span className="search-result-tipo">{r.data.tipo === "ciudad" ? t(lang, 'tipo_ciudad') : r.data.tipo === "territorio" ? t(lang, 'tipo_territorio') : t(lang, 'tipo_natural')}</span>
-                  </button>
+                const nombre = r.kind === 'territorio' ? getTerritoryName(lang, r.nombreEN) : r.data.nombre
+                const tipo = r.kind === 'ruta' ? `${t(lang, 'route_word')} · ${periodName(lang, r.data.periodo)}`
+                  : r.kind === 'territorio' ? t(lang, 'terr_hist')
+                  : r.data.tipo === 'ciudad' ? t(lang, 'tipo_ciudad')
+                  : r.data.tipo === 'territorio' ? t(lang, 'tipo_territorio')
+                  : t(lang, 'tipo_natural')
+                const abierto = r.kind === 'lugar' ? r.data.id === selected?.id
+                  : r.kind === 'ruta' ? r.data.personajeId === selectedRuta?.personajeId
+                  : r.nombreEN === selectedTerritorio?.nombreEN
+                const key = r.kind === 'lugar' ? r.data.id : r.kind === 'ruta' ? `ruta-${r.data.nombre}${i}` : `ter-${r.nombreEN}`
+                const activo = i === Math.min(activeOpt, searchResults.length - 1)
+                return (
+                  <div key={key} id={`search-opt-${i}`} role="option" aria-selected={activo}
+                    className={`search-result${abierto ? ' is-active' : ''}${activo ? ' active' : ''}`}
+                    onMouseDown={e => e.preventDefault()} onClick={() => elegirResultado(r)}>
+                    <span className="search-result-name">{nombre}</span>
+                    <span className="search-result-tipo">{tipo}</span>
+                  </div>
                 )
-                if (r.kind === 'ruta') return (
-                  <button key={'ruta-' + r.data.nombre + i} className={`search-result${r.data.personajeId === selectedRuta?.personajeId ? ' is-active' : ''}`} onClick={() => { handleSearchSelectRuta(r.data); setSearchQuery("") }}>
-                    <span className="search-result-name">{r.data.nombre}</span>
-                    <span className="search-result-tipo">{t(lang, 'route_word')} · {periodName(lang, r.data.periodo)}</span>
-                  </button>
-                )
-                if (r.kind === 'territorio') return (
-                  <button key={'ter-' + r.nombreEN} className={`search-result${r.nombreEN === selectedTerritorio?.nombreEN ? ' is-active' : ''}`} onClick={() => { handleSearchSelectTerritorio(r.nombreEN, r.nombreES); setSearchQuery("") }}>
-                    <span className="search-result-name">{getTerritoryName(lang, r.nombreEN)}</span>
-                    <span className="search-result-tipo">{t(lang, 'terr_hist')}</span>
-                  </button>
-                )
-                return null
               })}
             </div>
+          )}
+          {q.length >= 2 && searchResults.length === 0 && (
+            <div id="search-dropdown" className="search-empty">{t(lang, 'search_empty')}</div>
           )}
         </div>
         {IDIOMAS_ACTIVOS.length > 1 && (
@@ -512,6 +576,7 @@ export default function App() {
         <div id="map-wrap">
           <MapView
             onSelectLugar={handleSelect}
+            onElegirLugar={handleElegir}
             onSelectRuta={handleSelectRuta}
             onSelectTerritorio={handleSelectTerritorio}
             flyToTarget={flyToTarget}
@@ -531,13 +596,17 @@ export default function App() {
             lang={lang}
           />
         </div>
-        <div id="panel" className={[drawerOpen ? 'drawer-open' : '', (!isMobile && panelCollapsed) ? 'panel-collapsed' : ''].filter(Boolean).join(' ')} style={drawerStyle}>
+        <div id="panel" className={[drawerOpen ? 'drawer-open' : '', hojaInicio ? 'welcome-sheet' : '', (!isMobile && panelCollapsed) ? 'panel-collapsed' : ''].filter(Boolean).join(' ')} style={drawerStyle}
+          role={isMobile && drawerOpen && !hojaInicio ? 'dialog' : 'complementary'} aria-modal={isMobile && drawerOpen && !hojaInicio ? true : undefined} aria-label={t(lang, 'panel_aria')}
+          inert={isMobile ? !drawerOpen : panelCollapsed}>
           {selectedRuta ? (
             <PanelRuta ruta={selectedRuta} lugares={lugares} onClose={closeAll} onBack={onBack} onSelectLugar={handleSelect} activeViajeIdx={activeViajeIdx} onNavigateViaje={setActiveViajeIdx} lang={lang} />
           ) : selectedTerritorio ? (
             <PanelTerritorio territorio={selectedTerritorio} onClose={closeAll} onBack={onBack} lugares={lugares} onSelectLugar={handleSelect} lang={lang} />
           ) : selected ? (
             <Panel key={selected.id} lugar={selected} testamento={testamento} onClose={closeAll} onBack={onBack} lang={lang} />
+          ) : opciones ? (
+            <PanelElegir lugares={opciones} onClose={closeAll} onBack={onBack} onSelectLugar={handleSelect} lang={lang} />
           ) : (
             <>
               <DrawerHeader
@@ -561,12 +630,13 @@ export default function App() {
         <button id="panel-toggle" className={panelCollapsed ? 'collapsed' : ''} onClick={() => setPanelCollapsed(c => !c)} aria-label={panelCollapsed ? t(lang, 'panel_open') : t(lang, 'panel_close')} style={{ '--toggle-top': '72px' } as React.CSSProperties}>
           {panelCollapsed ? '◀' : '▶'}
         </button>
-        <div id="menu-drawer" className={menuOpen ? 'drawer-open' : ''} style={drawerStyle}>
+        <div id="menu-drawer" className={menuOpen ? 'drawer-open' : ''} style={drawerStyle}
+          role="dialog" aria-modal={menuOpen ? true : undefined} aria-label={t(lang, 'menu')} inert={!menuOpen}>
           <MenuNav
             lastPlace={selected}
             onGoToPlace={goToLastPlace}
             onClose={closeAll}
-            onShowWelcome={() => { setWelcomeFromMenu(true); setMenuOpen(false); setSelected(null); setSelectedRuta(null); setSelectedTerritorio(null); setDrawerOpen(true); setPanelCollapsed(false) }}
+            onShowWelcome={() => { setOpciones(null); setWelcomeFromMenu(true); setMenuOpen(false); setSelected(null); setSelectedRuta(null); setSelectedTerritorio(null); setDrawerOpen(true); setPanelCollapsed(false) }}
             lugares={lugares}
             rutas={rutasIndex}
             territorios={TERRITORY_SEARCH_LIST}
@@ -579,8 +649,8 @@ export default function App() {
             activoTerr={selectedTerritorio?.nombreEN}
           />
         </div>
-        {showOverlay && <div id="drawer-overlay" className={window.innerWidth >= 769 ? 'desktop-active' : ''} onClick={closeAll} />}
+        {showOverlay && <div id="drawer-overlay" className={isMobile ? '' : 'desktop-active'} onClick={closeAll} />}
       </div>
-    </div>
+    </main>
   )
 }

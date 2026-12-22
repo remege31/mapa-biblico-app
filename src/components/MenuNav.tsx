@@ -79,16 +79,16 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
             <em>{labelPrefix}</em>
             <strong>{displayPlace}</strong>
           </span>
-          <span className="menu-last-arrow">→</span>
+          <span className="menu-last-arrow" aria-hidden="true">→</span>
         </button>
 
         {/* T2d: índice navegable */}
         <div className="menu-section-label">{t(lang, 'index')}</div>
         <div className="menu-list">
           <div className="acc">
-            <button className={`acc-h${openIdx === 'lugares' ? ' open' : ''}`} onClick={() => toggleIdx('lugares')}>
+            <button type="button" aria-expanded={openIdx === 'lugares'} className={`acc-h${openIdx === 'lugares' ? ' open' : ''}`} onClick={() => toggleIdx('lugares')}>
               <span className="acc-title">{t(lang, 'places')} <span className="idx-count">{lugaresOrd.length}</span></span>
-              <span className={`acc-ch${openIdx === 'lugares' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${openIdx === 'lugares' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {openIdx === 'lugares' && (
               <div className="acc-body idx-list">
@@ -100,9 +100,9 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
           </div>
 
           <div className="acc">
-            <button className={`acc-h${openIdx === 'rutas' ? ' open' : ''}`} onClick={() => toggleIdx('rutas')}>
+            <button type="button" aria-expanded={openIdx === 'rutas'} className={`acc-h${openIdx === 'rutas' ? ' open' : ''}`} onClick={() => toggleIdx('rutas')}>
               <span className="acc-title">{t(lang, 'chars_routes')} <span className="idx-count">{rutas.length}</span></span>
-              <span className={`acc-ch${openIdx === 'rutas' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${openIdx === 'rutas' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {openIdx === 'rutas' && (
               <div className="acc-body idx-list">
@@ -116,9 +116,9 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
           </div>
 
           <div className="acc">
-            <button className={`acc-h${openIdx === 'territorios' ? ' open' : ''}`} onClick={() => toggleIdx('territorios')}>
+            <button type="button" aria-expanded={openIdx === 'territorios'} className={`acc-h${openIdx === 'territorios' ? ' open' : ''}`} onClick={() => toggleIdx('territorios')}>
               <span className="acc-title">{t(lang, 'territories')} <span className="idx-count">{territoriosOrd.length}</span></span>
-              <span className={`acc-ch${openIdx === 'territorios' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${openIdx === 'territorios' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {openIdx === 'territorios' && (
               <div className="acc-body idx-list">
@@ -138,9 +138,9 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
 
           {/* Acerca del proyecto — acordeón */}
           <div className="acc">
-            <button className={`acc-h${open === 'acerca' ? ' open' : ''}`} onClick={() => toggle('acerca')}>
+            <button type="button" aria-expanded={open === 'acerca'} className={`acc-h${open === 'acerca' ? ' open' : ''}`} onClick={() => toggle('acerca')}>
               <span className="acc-title">{t(lang, 'about')}</span>
-              <span className={`acc-ch${open === 'acerca' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${open === 'acerca' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {open === 'acerca' && (
               <div className="acc-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -159,9 +159,9 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
 
           {/* Fuentes consultadas — acordeón */}
           <div className="acc">
-            <button className={`acc-h${open === 'fuentes' ? ' open' : ''}`} onClick={() => toggle('fuentes')}>
+            <button type="button" aria-expanded={open === 'fuentes'} className={`acc-h${open === 'fuentes' ? ' open' : ''}`} onClick={() => toggle('fuentes')}>
               <span className="acc-title">{t(lang, 'sources')}</span>
-              <span className={`acc-ch${open === 'fuentes' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${open === 'fuentes' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {open === 'fuentes' && (
               <div className="acc-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -170,7 +170,7 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
                 </p>
                 {FUENTES.map(([section, items, note]) => (
                   <div key={section}>
-                    <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 4 }}>{section}</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 4 }}>{section}</div>
                     {items.map(item => (
                       <div key={item.text} style={{ fontSize: 13, color: 'var(--ink)', lineHeight: 1.6, paddingLeft: 8, borderLeft: '2px solid var(--beige)', marginBottom: 2 }}>
                         {item.url
@@ -195,9 +195,9 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
 
           {/* Créditos — acordeón (unificado en "El mapa") */}
           <div className="acc">
-            <button className={`acc-h${open === 'creditos' ? ' open' : ''}`} onClick={() => toggle('creditos')}>
+            <button type="button" aria-expanded={open === 'creditos'} className={`acc-h${open === 'creditos' ? ' open' : ''}`} onClick={() => toggle('creditos')}>
               <span className="acc-title">{t(lang, 'credits')}</span>
-              <span className={`acc-ch${open === 'creditos' ? ' open' : ''}`}>▼</span>
+              <span className={`acc-ch${open === 'creditos' ? ' open' : ''}`} aria-hidden="true">▼</span>
             </button>
             {open === 'creditos' && (
               <div className="acc-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -206,11 +206,11 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
                   <div style={{ fontSize: 13, color: 'var(--gray)' }}>{t(lang, 'credits_role')}</div>
                 </div>
                 <div style={{ borderTop: '1px solid var(--beige)', paddingTop: 12 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 6 }}>{t(lang, 'tech_stack')}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 6 }}>{t(lang, 'tech_stack')}</div>
                   <div style={{ fontSize: 13, color: 'var(--gray)', lineHeight: 1.8 }}>React · TypeScript · Leaflet.js · Vite<br />{t(lang, 'deployed')} · 2026–{new Date().getFullYear()}</div>
                 </div>
                 <div style={{ borderTop: '1px solid var(--beige)', paddingTop: 12 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 6 }}>{t(lang, 'license_title')}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--terra)', marginBottom: 6 }}>{t(lang, 'license_title')}</div>
                   <div style={{ fontSize: 13, color: 'var(--gray)', lineHeight: 1.8 }}>
                     {t(lang, 'license_text')}
                     <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecorationColor: 'var(--ocre)' }}>CC BY-SA 4.0 ↗</a>

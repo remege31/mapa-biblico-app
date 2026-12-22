@@ -13,10 +13,10 @@ export function Acc({ title, open, onToggle, children }: {
 }) {
   return (
     <div className="acc">
-      <div className={`acc-h${open ? ' open' : ''}`} onClick={onToggle}>
+      <button type="button" className={`acc-h${open ? ' open' : ''}`} aria-expanded={open} onClick={onToggle}>
         <span className="acc-title">{title}</span>
-        <span className={`acc-ch${open ? ' open' : ''}`}>▼</span>
-      </div>
+        <span className={`acc-ch${open ? ' open' : ''}`} aria-hidden="true">▼</span>
+      </button>
       {open && <div className="acc-body">{children}</div>}
     </div>
   )
@@ -155,7 +155,7 @@ export function DrawerHeader({ title, onClose, onBack, backLabel }: { title: str
     <div className="drawer-header">
       {onBack && <button className="drawer-close-btn drawer-back-btn" onClick={onBack} aria-label={backLabel ?? t(lang, 'volver')}>←</button>}
       <button className="drawer-close-btn" onClick={onClose} aria-label={t(lang, 'cerrar')}>✕</button>
-      <span className="drawer-header-title">{title}</span>
+      <h2 className="drawer-header-title" tabIndex={-1}>{title}</h2>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { PERIODS } from '../data/periods'
 import type { Lang } from '../data/lang'
@@ -17,10 +17,22 @@ export function Timeline({ activeId, onSelect, isDisabled, resetRef, lang }: {
   resetRef?: RefObject<HTMLButtonElement | null>
   lang: Lang
 }) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [hayMas, setHayMas] = useState(false)
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    const medir = () => setHayMas(el.scrollWidth - el.clientWidth - el.scrollLeft > 8)
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(el)
+    el.addEventListener('scroll', medir, { passive: true })
+    return () => { ro.disconnect(); el.removeEventListener('scroll', medir) }
+  }, [])
   const eras = PERIODS.filter(p => p.id !== 'todos')
   return (
     <div id="timeline-ctl" role="group" aria-label={t(lang, 'eras_aria')}>
-      <div className="timeline-card">
+      <div ref={cardRef} className={`timeline-card${hayMas ? ' hay-mas' : ''}`}>
         <button
           ref={resetRef}
           type="button"
