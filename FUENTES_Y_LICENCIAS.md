@@ -36,4 +36,13 @@ Revisadas las 306 entradas de judaísmo e islam de las fichas en español. Susti
 - **Contra qué se comprobó:** exportación oficial de Sefaria (Talmud, Mishná, Midrash, Targum, Mishné Torá), texto del Corán en español, tafsir de Ibn Kathir (spa5k/tafsir_api) y hadices de Bujari y Muslim (fawazahmed0/hadith-api).
 - **Resultado:** 247 entradas cambiadas y 59 sin cambios. Las citas erróneas se corrigieron o se retiraron. Las fórmulas vagas («Tanaj / Talmud», «Corán / Hadiz», «Comentario rabínico tradicional…») se cambiaron por una referencia concreta o se retiraron.
 
-> ⚠ **Límites.** En 51 fichas no se localizó fuente rabínica para lo que se atribuía a la tradición judía: el texto se reescribió a partir del pasaje bíblico y las lecturas son interpretación del proyecto. No se comprobaron las obras de Josefo, Ben Sira, Eldad ha-Dani e Ibn Battuta. Las referencias del cristianismo no entraron en esta revisión. Las versiones en inglés e italiano (`en/`, `it/`), que no están activas, conservan las citas anteriores.
+> ⚠ **Límites.** En 51 fichas no se localizó fuente rabínica para lo que se atribuía a la tradición judía: el texto se reescribió a partir del pasaje bíblico y las lecturas son interpretación del proyecto. No se comprobaron las obras de Josefo, Ben Sira, Eldad ha-Dani e Ibn Battuta. Las referencias del cristianismo se revisaron después (apartado siguiente). Las versiones en inglés e italiano (`en/`, `it/`), que no están activas, conservan las citas anteriores.
+
+## Verificación de referencias del cristianismo (2026-12-24)
+
+Revisadas las 210 entradas de cristianismo de las fichas en español.
+
+- **Contra qué se comprobó:** el Nuevo Testamento (World English Bible) y traducciones en línea de los Padres de la Iglesia: New Advent para la mayoría, y otras ediciones para Orígenes, Ambrosio, Melitón de Sardes y Gregorio de Nisa.
+- **Resultado:** 198 entradas cambiadas y 12 sin cambios. Las citas erróneas se corrigieron o se retiraron, y las fórmulas vagas («Nuevo Testamento / Padres de la Iglesia», «Comentarios patrísticos…») se cambiaron por una referencia concreta.
+
+> ⚠ **Límites.** Donde no se encontró una fuente patrística, el texto cuenta lo que dice el pasaje bíblico; las lecturas marcadas con «puede leerse» son interpretación del proyecto. Los Padres se consultaron en traducción, no en griego o latín. Los campos de similitudes y diferencias solo se cambiaron en 8 fichas. Las versiones en inglés e italiano conservan las citas anteriores.

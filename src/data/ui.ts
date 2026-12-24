@@ -493,7 +493,7 @@ Object.assign(ES, {
   "src_ia": "Autoría y uso de IA",
   "src_ia_text": "Los textos descriptivos de cada lugar (geografía, historias, personajes y contexto religioso) fueron redactados con asistencia de inteligencia artificial (Claude, de Anthropic) a partir de las fuentes citadas, y supervisados y aprobados por la autora. Pueden contener errores: consulta las fuentes originales.",
   "src_cite": "Cómo citar",
-  "src_cite_text": "Martínez, R. ({year}). {title} [aplicación web]. mundobiblico.pages.dev. Datos actualizados en octubre de 2026.",
+  "src_cite_text": "Martínez, R. ({year}). {title} [aplicación web]. mundobiblico.pages.dev. Datos actualizados en diciembre de 2026.",
   "license_title": "Licencia",
   "license_text": "Código: MIT · Contenido: ",
   "src_nbj": "Referencias verificadas con la Nueva Biblia de Jerusalén (© Desclée de Brouwer)",

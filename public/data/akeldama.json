@@ -124,12 +124,12 @@
           "posible_relacion_cultural": null
         },
         "cristianismo": {
-          "fuente_primaria": "NT / Padres de la Iglesia",
+          "fuente_primaria": "Mt 27:3-10",
           "fuente_secundaria": "",
-          "descripcion": "Mateo ve en la compra del campo el cumplimiento de Jeremías y Zacarías: el dinero del rechazo se convierte en lugar de muerte.",
+          "descripcion": "Mateo ve en la compra del campo el cumplimiento de una profecía que atribuye a Jeremías, con palabras cercanas a Zacarías 11:12-13. El dinero del rechazo se convierte en lugar de muerte.",
           "diferencias": null,
           "similitudes": null,
-          "significado_teologico": "Mateo ve en la compra del campo el cumplimiento de Jeremías y Zacarías: el dinero del rechazo se convierte en lugar de muerte.",
+          "significado_teologico": "Mateo ve en la compra del campo el cumplimiento de una profecía que atribuye a Jeremías, con palabras cercanas a Zacarías 11:12-13. El dinero del rechazo se convierte en lugar de muerte.",
           "posible_relacion_cultural": null
         },
         "islam": null
@@ -231,7 +231,7 @@
           },
           "judaismo": null,
           "cristianismo": {
-            "fuente_primaria": "Zac 11:12-13",
+            "fuente_primaria": "Mt 27:3-10; Zac 11:12-13",
             "fuente_secundaria": "",
             "descripcion": "El precio de la traición (30 monedas) cumple la profecía del pastor rechazado (Zac 11:12-13); el dinero de sangre compra un campo de muertos.",
             "diferencias": null,

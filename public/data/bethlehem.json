@@ -174,9 +174,9 @@
           "posible_relacion_cultural": null
         },
         "cristianismo": {
-          "fuente_primaria": "Mateo 2:1-12; Lucas 2:1-20; Miqueas 5:2",
+          "fuente_primaria": "Mt 2:1-12; Lc 2:1-20",
           "fuente_secundaria": "Justino Mártir, Diálogo con Trifón 78; Orígenes, Contra Celso I.51",
-          "descripcion": "El Evangelio de Mateo presenta el nacimiento de Jesús en Belén como cumplimiento explícito de Miqueas 5:2. Lucas sitúa el nacimiento en un pesebre durante el censo de Quirino. Los pastores de los campos cercanos y los magos de Oriente son los primeros adoradores. Belén se convirtió en lugar de peregrinación desde el siglo II; la Basílica de la Natividad, construida por Constantino (330 d.C.), es uno de los edificios religiosos continuamente en uso más antiguos del mundo.",
+          "descripcion": "Mateo presenta el nacimiento de Jesús en Belén como cumplimiento de Miqueas 5:2. Lucas habla de un pesebre y del censo de Quirino. Los pastores y los magos de Oriente son los primeros en visitarlo. Justino, en el siglo II, sitúa el nacimiento en una cueva cercana, y Orígenes cuenta en el III que allí se enseñaba el lugar. La Basílica de la Natividad, fundada por Constantino en el siglo IV, es una de las iglesias más antiguas que siguen en uso.",
           "similitudes": "El nacimiento en Belén como cumplimiento de la profecía de Miqueas es el punto central de la narrativa de la infancia de Jesús.",
           "diferencias": "Mateo y Lucas tienen narrativas de la infancia diferentes; la tradición cristiana las armonizó pero los detalles divergen.",
           "significado_teologico": "El Hijo de Dios nace en el lugar más humilde —un pesebre en la ciudad más pequeña— como inversión total de los valores del poder.",
@@ -297,7 +297,7 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
+            "fuente_primaria": "Mt 2:1-12; Lc 2:1-20",
             "fuente_secundaria": "",
             "descripcion": "Jesús nace en Belén, cumpliendo la profecía; ángeles, pastores y magos atestiguan el evento.",
             "diferencias": null,

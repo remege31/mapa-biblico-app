@@ -177,9 +177,9 @@
           "posible_relacion_cultural": "El jardín de Dios con piedras de fuego mencionado en Ez 28 tiene paralelos en la mitología del monte cósmico (Zafón) de Ugarit."
         },
         "cristianismo": {
-          "fuente_primaria": "Ezequiel 28:12-19; Isaías 14:12-15",
-          "fuente_secundaria": "Orígenes, Peri Archon I.5; Agustín, Ciudad de Dios XI.15; Tertuliano, Adversus Marcionem",
-          "descripcion": "Los padres de la Iglesia interpretaron el oráculo contra el rey de Tiro (Ez 28) y el oráculo contra el rey de Babilonia (Is 14, Lucifer/estrella de la mañana) como descripciones de la caída de Satán antes de la creación. Esta lectura, que no está en el texto hebreo original, se convirtió en la explicación estándar del origen del mal en la tradición cristiana.",
+          "fuente_primaria": "Orígenes, Sobre los principios I.5.4-5; Tertuliano, Contra Marción II.10",
+          "fuente_secundaria": "Agustín, La Ciudad de Dios XI.15",
+          "descripcion": "Orígenes, Tertuliano y Agustín leen el oráculo contra el rey de Tiro (Ez 28) como la caída del diablo, y Orígenes y Agustín lo unen al del rey de Babilonia (Is 14). El texto hebreo habla de reyes humanos; esta lectura influyó mucho en la idea cristiana del origen del mal.",
           "similitudes": "El ser luminoso expulsado del monte divino es la imagen compartida.",
           "diferencias": "La exégesis cristiana transpone el texto histórico-político a un drama cósmico pre-temporal; el judaísmo rabínico lo mantiene en el plano histórico.",
           "significado_teologico": "El orgullo es el pecado original de Satán y el origen de todo mal: querer ser como Dios.",
@@ -299,12 +299,12 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
+            "fuente_primaria": "Mt 15:21-28",
             "fuente_secundaria": "",
-            "descripcion": "Jesús visita la región de Tiro y encuentra allí la mayor fe entre los gentiles, invirtiendo el juicio profético.",
+            "descripcion": "En la región de Tiro y Sidón, una mujer cananea insiste en que Jesús cure a su hija. Él le dice: 'Mujer, grande es tu fe'.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "Jesús visita la región de Tiro y encuentra allí la mayor fe entre los gentiles, invirtiendo el juicio profético.",
+            "significado_teologico": "En la región de Tiro y Sidón, una mujer cananea insiste en que Jesús cure a su hija. Él le dice: 'Mujer, grande es tu fe'.",
             "posible_relacion_cultural": null
           },
           "islam": null

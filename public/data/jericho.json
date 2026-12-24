@@ -181,9 +181,9 @@
           "posible_relacion_cultural": "La práctica del herem tiene paralelos en inscripciones moabitas (Estela de Mesha, c. 840 a.C.)."
         },
         "cristianismo": {
-          "fuente_primaria": "Hebreos 11:30",
-          "fuente_secundaria": "Orígenes, Homilías sobre Josué; Agustín, Cuestiones sobre el Heptateuco",
-          "descripcion": "La Carta a los Hebreos cita la caída de Jericó como ejemplo de fe. Orígenes interpretó alegóricamente la conquista: Jericó es el mundo, Josué (Yeshua = Jesús) es el que lo conquista, y el cordón escarlata de Rahab prefigura la sangre de Cristo.",
+          "fuente_primaria": "Heb 11:30-31",
+          "fuente_secundaria": "Clemente de Roma, Carta a los Corintios 12; Justino Mártir, Diálogo con Trifón 111",
+          "descripcion": "Hebreos cita la caída de Jericó como ejemplo de fe, y también a Rahab (Heb 11:30-31). Clemente de Roma y Justino leen el cordón escarlata que ella ata a la ventana como figura de la sangre de Cristo.",
           "similitudes": "Fe y obediencia como condiciones de la victoria son compartidas por ambas tradiciones.",
           "diferencias": "La exégesis cristiana tiende a alegorizar la conquista; la tradición judía la interpreta más literalmente como historia sagrada.",
           "significado_teologico": "Josué como figura tipológica de Jesús que conquista el mundo espiritual con la espada de la Palabra.",
@@ -300,12 +300,12 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
+            "fuente_primaria": "Lc 18:35-19:10",
             "fuente_secundaria": "",
-            "descripcion": "En el NT, Jericó es escenario de victorias espirituales: un ciego recupera la vista y un pecador recupera la dignidad.",
+            "descripcion": "Cerca de Jericó, un ciego recupera la vista. En la ciudad, Zaqueo, jefe de recaudadores, recibe a Jesús y cambia de vida.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "En el NT, Jericó es escenario de victorias espirituales: un ciego recupera la vista y un pecador recupera la dignidad.",
+            "significado_teologico": "Cerca de Jericó, un ciego recupera la vista. En la ciudad, Zaqueo, jefe de recaudadores, recibe a Jesús y cambia de vida.",
             "posible_relacion_cultural": null
           },
           "islam": null

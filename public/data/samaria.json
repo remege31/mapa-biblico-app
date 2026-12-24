@@ -172,8 +172,8 @@
           "posible_relacion_cultural": "Las deportaciones masivas asirias están documentadas en inscripciones de Sargón II y son históricamente verificables."
         },
         "cristianismo": {
-          "fuente_primaria": "Santiago 1:1; Mateo 19:28",
-          "fuente_secundaria": "Ireneo de Lyon, Adversus Haereses",
+          "fuente_primaria": "Stg 1:1; Mt 19:28",
+          "fuente_secundaria": "",
           "descripcion": "La carta de Santiago se dirige a las doce tribus dispersas, usando el esquema de las doce tribus para la comunidad cristiana universal. Jesús promete a sus discípulos que juzgarán a las doce tribus de Israel en la renovación.",
           "similitudes": "La restauración de las doce tribus es signo escatológico en ambas tradiciones.",
           "diferencias": "El cristianismo tiende a espiritualizar las tribus como figura de la Iglesia universal.",
@@ -292,7 +292,7 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
+            "fuente_primaria": "Lc 10:25-37",
             "fuente_secundaria": "",
             "descripcion": "Jesús usa a un samaritano como héroe de la parábola del prójimo, invirtiendo los prejuicios étnicos.",
             "diferencias": null,

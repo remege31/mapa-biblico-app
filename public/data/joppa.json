@@ -169,9 +169,9 @@
           "posible_relacion_cultural": null
         },
         "cristianismo": {
-          "fuente_primaria": "Mt 12:39-41 (referencia retrospectiva de Jesús al 'signo de Jonás')",
-          "fuente_secundaria": "Orígenes, Homilías sobre Jonás (lectura tipológica)",
-          "descripcion": "La patrística lee la huida desde Joppa y los tres días en el pez como tipología de la muerte y resurrección de Cristo, sin que el lugar mismo reciba desarrollo geográfico propio más allá de ser el punto de partida del relato.",
+          "fuente_primaria": "Mt 12:39-41",
+          "fuente_secundaria": "Cirilo de Jerusalén, Catequesis 14.17",
+          "descripcion": "Jesús compara los tres días de Jonás en el pez con su propia muerte (Mt 12:40). Cirilo de Jerusalén desarrolla el paralelo: los dos duermen en una barca en plena tormenta y los despiertan para pedir ayuda.",
           "similitudes": "Comparte el episodio base de la huida marítima desde Joppa.",
           "diferencias": "El énfasis cristiano se desplaza del lugar al significado tipológico del tiempo (tres días).",
           "significado_teologico": "Joppa, como punto de partida de la desobediencia, se vuelve indirectamente el origen narrativo de una figura de la resurrección.",
@@ -297,12 +297,12 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
+            "fuente_primaria": "Hch 10:9-48",
             "fuente_secundaria": "",
-            "descripcion": "La visión del lienzo en Jope abolió simbólicamente la distinción ritual, abriendo el evangelio a todos los pueblos.",
+            "descripcion": "En Jope, Pedro ve un lienzo con animales de toda clase y oye que no debe llamar impuro lo que Dios ha purificado. Él lo aplica a las personas (10:28) y entra en casa de Cornelio, un gentil.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "La visión del lienzo en Jope abolió simbólicamente la distinción ritual, abriendo el evangelio a todos los pueblos.",
+            "significado_teologico": "En Jope, Pedro ve un lienzo con animales de toda clase y oye que no debe llamar impuro lo que Dios ha purificado. Él lo aplica a las personas (10:28) y entra en casa de Cornelio, un gentil.",
             "posible_relacion_cultural": null
           },
           "islam": null

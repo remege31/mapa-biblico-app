@@ -148,11 +148,11 @@
           "posible_relacion_cultural": null
         },
         "cristianismo": {
-          "fuente_primaria": "Jue 4:1-16 (recepción patrística sobre Débora como modelo de liderazgo profético femenino)",
-          "fuente_secundaria": "Comentarios homiléticos antiguos que citan a Débora como precedente de autoridad espiritual femenina legítima",
-          "descripcion": "La tradición cristiana retoma a Débora, junto con su papel decisivo en la victoria del Tabor, como precedente bíblico significativo de liderazgo espiritual femenino, citado en diversos contextos a lo largo de la historia de la interpretación cristiana para argumentar sobre los roles de autoridad religiosa de las mujeres.",
+          "fuente_primaria": "Jue 4:1-16; Heb 11:32",
+          "fuente_secundaria": "",
+          "descripcion": "Débora, profetisa y jueza, convoca a Barac y anuncia la victoria (Jue 4). Hebreos nombra a Barac entre los héroes de la fe y no menciona a Débora (Heb 11:32).",
           "similitudes": "Comparte con la lectura judía la valoración positiva del liderazgo de Débora como modelo profético legítimo.",
-          "diferencias": "La lectura cristiana posterior desarrolla con frecuencia el episodio en el contexto de debates eclesiales específicos sobre el liderazgo femenino, ausentes en la lectura judía original.",
+          "diferencias": "Hebreos nombra a Barac y no menciona a Débora.",
           "significado_teologico": "El episodio del Tabor se convierte en referencia bíblica recurrente en discusiones cristianas sobre la legitimidad del liderazgo espiritual y profético ejercido por mujeres.",
           "posible_relacion_cultural": "Recepción compartida del ciclo de los Jueces como historia sagrada común a judaísmo y cristianismo."
         },
@@ -275,12 +275,12 @@
             "posible_relacion_cultural": null
           },
           "cristianismo": {
-            "fuente_primaria": "Nuevo Testamento",
-            "fuente_secundaria": "",
-            "descripcion": "En el Tabor, Jesús revela su gloria divina y recibe el testimonio celestial de ser el Hijo de Dios, cumplimiento de la Ley (Moisés) y los Profetas (Elías).",
+            "fuente_primaria": "Mt 17:1-8",
+            "fuente_secundaria": "Cirilo de Jerusalén, Catequesis 12.16",
+            "descripcion": "Los evangelios sitúan la Transfiguración en un monte alto, sin nombrarlo (Mt 17:1-8). Cirilo de Jerusalén, en el siglo IV, ya lo identifica con el Tabor. Junto a Jesús aparecen Moisés y Elías, que suelen leerse como la Ley y los Profetas.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "En el Tabor, Jesús revela su gloria divina y recibe el testimonio celestial de ser el Hijo de Dios, cumplimiento de la Ley (Moisés) y los Profetas (Elías).",
+            "significado_teologico": "Los evangelios sitúan la Transfiguración en un monte alto, sin nombrarlo (Mt 17:1-8). Cirilo de Jerusalén, en el siglo IV, ya lo identifica con el Tabor. Junto a Jesús aparecen Moisés y Elías, que suelen leerse como la Ley y los Profetas.",
             "posible_relacion_cultural": null
           },
           "islam": null
