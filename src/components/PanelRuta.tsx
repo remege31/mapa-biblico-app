@@ -5,6 +5,7 @@ import type { Lang } from '../data/lang'
 import { t, LangContext, periodName, periodRange } from '../data/ui'
 import { esCitaBiblica, refHref } from '../data/refs'
 import { DrawerHeader } from './InfoCards'
+import { PieFicha } from './PieFicha'
 import { textoLegible, FONDOS_FICHA } from '../utils/contraste'
 
 export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activeViajeIdx, onNavigateViaje, lang }: {
@@ -200,7 +201,7 @@ export function PanelRuta({ ruta, lugares, onClose, onBack, onSelectLugar, activ
           </div>
         )}
       </div>
-      <div id="panel-nav"><span className="nav-note">{`${t(lang, 'app_title')} ${t(lang, 'map_subtitle')}`}</span></div>
+      <PieFicha ficha={`${t(lang, 'route_of')} ${ruta.nombre}`} />
     </>
     </LangContext.Provider>
   )

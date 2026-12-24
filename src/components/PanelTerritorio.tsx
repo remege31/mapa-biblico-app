@@ -7,6 +7,7 @@ import { EVENTOS_PARALELOS_GLOBAL } from '../data/eventosParalelos'
 import type { Lang } from '../data/lang'
 import { t, LangContext, periodName as periodNameL, periodRange as periodRangeL } from '../data/ui'
 import { Acc, EventoCard, DrawerHeader } from './InfoCards'
+import { PieFicha } from './PieFicha'
 
 export function PanelTerritorio({ territorio, onClose, onBack, lugares, onSelectLugar, lang }: {
   territorio: TerritorioSeleccionado
@@ -208,7 +209,7 @@ export function PanelTerritorio({ territorio, onClose, onBack, lugares, onSelect
           </div>
         </div>
       </div>
-      <div id="panel-nav"><span className="nav-note">{`${t(lang, 'app_title')} ${t(lang, 'map_subtitle')}`}</span></div>
+      <PieFicha ficha={`${getTerritoryName(lang, territorio.nombreEN)} (territorio)`} />
     </>
     </LangContext.Provider>
   )

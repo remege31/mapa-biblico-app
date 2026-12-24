@@ -11,6 +11,7 @@ import {
   TestamentoBadge,
   FranjaTestamento,
 } from './InfoCards'
+import { PieFicha } from './PieFicha'
 
 // ─── Helpers de contenido por testamento ─────────────────────────────────────
 
@@ -184,7 +185,7 @@ export function Panel({ lugar, testamento, onClose, onBack, lang }: {
       </div>
       {showFade && <div className="panel-scroll-fade" />}
       </div>
-      <div id="panel-nav"><span className="nav-note">{`${t(lang, 'app_title')} ${t(lang, 'map_subtitle')}`}</span></div>
+      <PieFicha ficha={`${lugar.nombre} (lugar)`} />
     </>
     </LangContext.Provider>
   )

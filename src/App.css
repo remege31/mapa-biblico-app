@@ -1722,3 +1722,11 @@ h1#map-title, h2.drawer-header-title { margin: 0; font-weight: inherit; }
 .elegir-btn:hover { background: var(--sand); }
 .elegir-nombre { font-size: 15px; font-weight: 600; }
 .elegir-tipo { font-size: 13px; color: var(--gray); flex-shrink: 0; }
+
+/* ─── «Reportar error»: pie de las fichas y menú ─── */
+#panel-nav.con-reporte { align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; }
+.report-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-ui); font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--terra); text-decoration: underline; text-underline-offset: 3px; }
+.report-link:hover { color: #7E4125; }
+.menu-item-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; text-decoration: none; }
+/* en el cajón móvil no caben los dos: el nombre del mapa sigue en el pie del menú */
+@media (max-width: 768px) { #panel-nav.con-reporte { justify-content: flex-end; } #panel-nav.con-reporte .nav-note { display: none; } }

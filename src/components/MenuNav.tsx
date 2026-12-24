@@ -5,6 +5,7 @@ import { t, LangContext } from '../data/ui'
 import { DrawerHeader } from './InfoCards'
 import { getTerritoryName } from '../data/territorios'
 import { Glosarios } from './Glosarios'
+import { urlReporte } from '../data/reporte'
 
 export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugares, rutas, territorios, onSelectLugar, onSelectRuta, onSelectTerritorio, lang, activoLugarId, activoRutaId, activoTerr }: {
   activoLugarId?: string
@@ -192,6 +193,12 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
             <span>{t(lang, 'how_to')}</span>
             <span aria-hidden="true" style={{ color: 'var(--terra)' }}>→</span>
           </button>
+
+          {/* Reportar error — formulario externo, sin ficha concreta */}
+          <a className="menu-item menu-item-link" href={urlReporte()} target="_blank" rel="noopener noreferrer" aria-label={`${t(lang, 'report')} (${t(lang, 'new_tab')})`}>
+            <span>{t(lang, 'report')}</span>
+            <span aria-hidden="true" style={{ color: 'var(--terra)' }}>↗</span>
+          </a>
 
           {/* Créditos — acordeón (unificado en "El mapa") */}
           <div className="acc">
