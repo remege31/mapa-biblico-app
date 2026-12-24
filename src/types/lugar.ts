@@ -127,6 +127,8 @@ export interface Lugar {
   /* Subcategoría de rasgo natural (solo tipo=region_natural): agua | montania | valle | desierto.
      Determina forma y color del pin. */
   subtipo_natural?: 'agua' | 'montania' | 'valle' | 'desierto'
+  /* false = el rasgo natural no se lista en los glosarios del menú (p. ej. Patmos, una isla). */
+  en_glosario?: boolean
   lat: number
   lng: number
   frecuencia_at: number

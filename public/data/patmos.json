@@ -3,6 +3,7 @@
   "nombre": "Patmos",
   "tipo": "region_natural",
   "subtipo_natural": "agua",
+  "en_glosario": false,
   "lat": 37.321,
   "lng": 26.5462,
   "fuente_coordenadas": "revisada",

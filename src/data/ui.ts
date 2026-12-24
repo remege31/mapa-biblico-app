@@ -135,13 +135,13 @@ const ES: Dict = {
   "glossaries": "Glosarios",
   "gl_places": "lugares",
   "gl_agua_t": "El agua en la Biblia",
-  "gl_agua_p": "En una tierra de lluvias estacionales y casi sin ríos permanentes, el agua organiza el relato: el Jordán separa y une, el Mar Muerto no tiene salida, y el Nilo y el Éufrates marcan el horizonte de los grandes imperios.",
+  "gl_agua_p": "Canaán depende de la lluvia (Dt 11:11) y tiene pocos ríos de caudal permanente. Israel cruza el Jordán para entrar en la tierra prometida (Jos 3), y Juan bautiza en él a Jesús (Mc 1:9). El Jordán desemboca en el mar Muerto, que no tiene salida. El Nilo y el Éufrates sitúan a Egipto y a los imperios de Mesopotamia.",
   "gl_montania_t": "Los montes en la Biblia",
-  "gl_montania_p": "Los montes son escenarios de revelación, de culto y de guerra: en el Sinaí se da la ley, desde el Nebo Moisés contempla la tierra prometida, en el Carmelo Elías desafía a los profetas de Baal y en el Gilboa caen Saúl y Jonatán.",
+  "gl_montania_p": "Los montes son lugar de revelación, de culto y de guerra. En el Sinaí Moisés recibe la ley (Éx 19-20; 24:12); desde el Nebo ve la tierra prometida antes de morir (Dt 34:1-5); en el Carmelo Elías se enfrenta a los profetas de Baal (1 Re 18), y en el Gilboa mueren Saúl y Jonatán (1 Sam 31). En el monte de los Olivos ora Jesús antes de su arresto (Lc 22:39-46), y allí sitúa el libro de los Hechos su ascensión (Hch 1:9-12).",
   "gl_valle_t": "Valles y llanuras",
-  "gl_valle_p": "Entre los montes, los valles son caminos, campos de batalla y límites: el Cedrón separa Jerusalén del monte de los Olivos, y en el valle de Acor se cierra el episodio de Acán (Josué 7).",
+  "gl_valle_p": "Entre los montes, los valles y las llanuras son paso, frontera y campo de batalla. El Cedrón separa Jerusalén del monte de los Olivos: lo cruza David cuando huye de Absalón (2 Sam 15:23) y Jesús la noche de su arresto (Jn 18:1). En el valle de los Refaítas David vence a los filisteos (2 Sam 5:18-25), y en el de Acor muere Acán (Jos 7:24-26).",
   "gl_desierto_t": "El desierto en la Biblia",
-  "gl_desierto_p": "El desierto es lugar de paso y de prueba: Israel lo atraviesa tras el Éxodo, y también allí huyen Agar, David y Elías.",
+  "gl_desierto_p": "El desierto es lugar de paso, de refugio y de prueba. Israel pasa en él cuarenta años tras salir de Egipto (Nm 14:33; Dt 8:2). Allí huyen Agar (Gn 16:6-7), David, perseguido por Saúl (1 Sam 23:14), y Elías (1 Re 19:3-8). Jesús ayuna allí cuarenta días y el diablo lo tienta (Mt 4:1-2).",
 }
 const IT: Dict = {
   "search_ph": "Cerca nella mappa...",

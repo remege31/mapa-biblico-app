@@ -20,7 +20,7 @@ export function Glosarios({ lugares, onSelectLugar, lang, activoLugarId }: {
       <div className="menu-list">
         {SUBTIPOS_NATURALEZA.map(k => {
           const items = lugares
-            .filter(l => l.tipo === 'region_natural' && (l.subtipo_natural ?? 'agua') === k)
+            .filter(l => l.tipo === 'region_natural' && (l.subtipo_natural ?? 'agua') === k && l.en_glosario !== false)
             .sort((a, b) => a.nombre.localeCompare(b.nombre, lang))
           if (items.length === 0) return null
           const def = SUBTIPO_LEGEND[k]
