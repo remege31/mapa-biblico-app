@@ -116,7 +116,7 @@
           "islam": true
         },
         "judaismo": {
-          "fuente_primaria": "Tanaj / Talmud",
+          "fuente_primaria": "Gn 11:1-9",
           "fuente_secundaria": "",
           "descripcion": "Los constructores de Babel (Sinar) quisieron alcanzar el cielo; Dios los dispersó confundiendo los idiomas: origen mítico de la diversidad de lenguas.",
           "diferencias": null,
@@ -134,12 +134,12 @@
           "posible_relacion_cultural": null
         },
         "islam": {
-          "fuente_primaria": "Corán / Hadiz",
+          "fuente_primaria": "Ibn Kathir, Tafsir 16:26 y 2:258",
           "fuente_secundaria": "",
-          "descripcion": "El Islam narra la historia de Babel con Namrud (Nimrod) como el rey rebelde que desafió a Ibrahim (Abraham).",
+          "descripcion": "El Corán no narra la torre de Babel. Ibn Kathir recoge una opinión que atribuye la torre a Namrud (Nimrod) (16:26), el rey que discutió con Ibrahim (2:258).",
           "diferencias": null,
           "similitudes": null,
-          "significado_teologico": "El Islam narra la historia de Babel con Namrud (Nimrod) como el rey rebelde que desafió a Ibrahim (Abraham).",
+          "significado_teologico": "El Corán no narra la torre de Babel. Ibn Kathir recoge una opinión que atribuye la torre a Namrud (Nimrod) (16:26), el rey que discutió con Ibrahim (2:258).",
           "posible_relacion_cultural": null
         }
       }

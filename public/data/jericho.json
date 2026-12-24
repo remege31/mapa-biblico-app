@@ -173,7 +173,7 @@
         },
         "judaismo": {
           "fuente_primaria": "Josué 6:1-27",
-          "fuente_secundaria": "Talmud Bavli, Sanhedrin 44a; Midrash Tanjuma, Kedoshim",
+          "fuente_secundaria": "Talmud Bavli, Sanedrín 44a (Acán y el anatema de Jericó)",
           "descripcion": "La caída de Jericó es el paradigma de la guerra santa (herem) en la literatura rabínica. El mantenimiento del herem señala que la tierra pertenece a Dios y que la conquista no es un derecho sino una misión.",
           "similitudes": "La idea de una ciudad destruida por intervención divina directa tiene paralelos en textos de anatema del Bronce Medio.",
           "diferencias": "A diferencia de otras guerras santas del antiguo Oriente, en Jericó no hay botín: la totalidad es consagrada a Dios.",
@@ -291,7 +291,7 @@
             "islam": false
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "Jos 6:1-27",
             "fuente_secundaria": "",
             "descripcion": "Las murallas de Jericó cayeron ante Josué en el AT como primer triunfo en Canaán.",
             "diferencias": null,

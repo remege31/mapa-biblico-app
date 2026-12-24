@@ -156,7 +156,7 @@
         },
         "judaismo": {
           "fuente_primaria": "Est 4:14 — 9:28",
-          "fuente_secundaria": "Talmud Bavli, Meguilá 7a — debate sobre si el libro de Ester es sagrado; Raba afirma que fue compuesta con inspiración del Espíritu Santo; discusión sobre la ausencia del nombre de Dios",
+          "fuente_secundaria": "Talmud Bavli, Meguilá 7a (Shmuel: Ester se compuso con el Espíritu Santo)",
           "descripcion": "Ester ayuna tres días antes de presentarse al rey, acción que la tradición judía interpreta como oración colectiva aunque el texto no mencione a Dios. Su intervención salva a los judíos del edicto de exterminio de Amán. La festividad de Purim, celebrada en Adar, conmemora estos eventos.",
           "similitudes": null,
           "diferencias": null,
@@ -165,9 +165,9 @@
         },
         "cristianismo": null,
         "islam": {
-          "fuente_primaria": "Corán, Sura 2 (Al-Baqara): 49 — referencia general a la liberación de Israel",
-          "fuente_secundaria": "Ibn Kathir, Al-Bidaya wa-l-Nihaya, vol. 2 — menciona a los reyes persas y su relación con los israelitas en el exilio",
-          "descripcion": "La tradición islámica reconoce el período persa como tiempo de favor hacia los israelitas tras el exilio babilónico. Aunque Ester no aparece nominalmente en el Corán, el marco histórico del retorno y la protección divina sobre Israel en la diáspora es coherente con la narrativa coránica de los profetas.",
+          "fuente_primaria": "Corán: no menciona a Ester",
+          "fuente_secundaria": "",
+          "descripcion": "El Corán no menciona a Ester ni narra la salvación de los judíos en Persia.",
           "similitudes": null,
           "diferencias": null,
           "significado_teologico": "El Islam interpreta los ciclos de exilio y retorno de Israel como signos de la justicia divina que castiga la desobediencia y recompensa el arrepentimiento.",

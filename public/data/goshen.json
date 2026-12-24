@@ -119,7 +119,7 @@
           "islam": true
         },
         "judaismo": {
-          "fuente_primaria": "Tanaj / Talmud",
+          "fuente_primaria": "Éx 8:22; Éx 9:26",
           "fuente_secundaria": "",
           "descripcion": "Gosén fue el lugar donde Dios separó a su pueblo en medio de las plagas: los israelitas vivían en Egipto pero no sufrían el juicio sobre Egipto.",
           "diferencias": null,
@@ -131,10 +131,10 @@
         "islam": {
           "fuente_primaria": "Cor 12:99-100",
           "fuente_secundaria": "",
-          "descripcion": "El descenso de Jacob/Israel a Egipto y la estancia en Gosén son narrados en el Corán como parte de la historia de Yusuf (José) (Cor 12:99-100).",
+          "descripcion": "El Corán narra la llegada de la familia de Yusuf (José) a Egipto (Cor 12:99-100), sin nombrar Gosén.",
           "diferencias": null,
           "similitudes": null,
-          "significado_teologico": "El descenso de Jacob/Israel a Egipto y la estancia en Gosén son narrados en el Corán como parte de la historia de Yusuf (José) (Cor 12:99-100).",
+          "significado_teologico": "El Corán narra la llegada de la familia de Yusuf (José) a Egipto (Cor 12:99-100), sin nombrar Gosén.",
           "posible_relacion_cultural": null
         }
       }

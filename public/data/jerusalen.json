@@ -166,7 +166,7 @@
         },
         "judaismo": {
           "fuente_primaria": "Gén 22:1-19",
-          "fuente_secundaria": "Midrash Rabbah, Génesis 55:4 — el Monte Moria como lugar donde Yahvé prueba a los justos; la Aqedá como modelo de sometimiento a prueba divina",
+          "fuente_secundaria": "Midrash Rabbah, Génesis 55:7 (el monte Moria)",
           "descripcion": "El Monte Moria donde Abraham ofrece a Isaac es identificado con el Monte del Templo en Jerusalén. La Aqedá es texto central de Rosh Hashaná y símbolo de la obediencia absoluta a Yahvé.",
           "diferencias": null,
           "similitudes": null,
@@ -202,7 +202,7 @@
         },
         "judaismo": {
           "fuente_primaria": "1 Re 8:1-66 · Ez 40-48",
-          "fuente_secundaria": "Talmud Babilónico, Taanit 4a — la destrucción del Templo como trauma central; la Shekhiná que se retira",
+          "fuente_secundaria": "Talmud Bavli, Yomá 21b (lo que faltó en el Segundo Templo, incluida la Shejiná)",
           "descripcion": "El Templo es la morada terrena de la Shekhiná (presencia divina). Eje de la escatología judía — la reconstrucción del Tercer Templo es esperanza mesiánica.",
           "diferencias": null,
           "similitudes": null,
@@ -333,7 +333,7 @@
             "islam": true
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "1 Re 8; Esd 6:14-16",
             "fuente_secundaria": "",
             "descripcion": "El Templo de Salomón, destruido y reconstruido, es el corazón de la identidad judía.",
             "diferencias": null,
@@ -351,8 +351,8 @@
             "posible_relacion_cultural": null
           },
           "islam": {
-            "fuente_primaria": "Corán / Hadiz",
-            "fuente_secundaria": "",
+            "fuente_primaria": "Corán 17:1",
+            "fuente_secundaria": "Ibn Kathir, Tafsir 17:1",
             "descripcion": "Jerusalem (Al-Quds) es la tercera ciudad santa del Islam; el Domo de la Roca señala el lugar del viaje nocturno de Mahoma.",
             "diferencias": null,
             "similitudes": null,

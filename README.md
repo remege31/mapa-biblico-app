@@ -22,7 +22,7 @@ npm run build    # versión de producción
 
 ## Datos y fuentes
 
-Basados en STEPBible, OpenBible.info y otras fuentes abiertas. Detalle y licencias en [`FUENTES_Y_LICENCIAS.md`](FUENTES_Y_LICENCIAS.md). Las referencias a tradiciones (Talmud, Midrash, Corán, Ibn Kathir) no están verificadas en su totalidad; ver ese mismo archivo.
+Basados en STEPBible, OpenBible.info y otras fuentes abiertas. Detalle y licencias en [`FUENTES_Y_LICENCIAS.md`](FUENTES_Y_LICENCIAS.md). Las referencias a tradiciones (Talmud, Midrash, Corán, Ibn Kathir) se revisaron en diciembre de 2026; alcance y límites en ese mismo archivo.
 
 ## Cómo se construyó
 

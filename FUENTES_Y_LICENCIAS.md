@@ -29,27 +29,11 @@ Descripciones, historias, personajes y contexto religioso: redactados con asiste
 - Citas bíblicas: 5 citas largas de `madian` y `ur` pasadas a paráfrasis con referencia (ES/EN/IT). Quedan fragmentos de 3–6 palabras (p. ej. Heb 11:8, 11:10), aceptables como cita breve.
 - Sefaria/Altafsir: solo se citan por nombre (no se reproducen textos).
 
-## Verificación por muestreo de referencias de tradiciones (2026-10-19)
+## Verificación de referencias de tradiciones (2026-12-23)
 
-> ⚠ **Aviso.** Las referencias a tradiciones (Talmud, Midrash, Corán, Ibn Kathir) de las fichas las generó IA y **no están verificadas en su totalidad**. En una muestra de 15 (19 oct 2026): 7 correctas, 2 parciales, 2 erróneas (más 1 obra inexistente) y 4 vagas. Quedan unas 250 menciones sin revisar. Úsalas como orientación, no como cita académica.
-Muestra estratificada de 15 entradas (seed fija) contra Sefaria y el tafsir de Ibn Kathir (cdn spa5k/tafsir_api). Referencias generadas con IA; **solo se comprobó esta muestra**.
-| Lugar | Referencia | Resultado |
-|---|---|---|
-| dan | Sanhedrin 102a | ✓ menciona los becerros de Jeroboam en Dan |
-| dan | Shemot Rabbah 42 | ⚠ trata el becerro de oro, no nombra Dan |
-| bethlehem | Eichah Rabbah 1:51 | ✓ nace el redentor en Belén |
-| bethlehem | Sanhedrin 98b | ⚠ nombre del Mesías; no nombra Belén |
-| madian | Shemot Rabbah 2 | ✓ zarza como símbolo de Israel |
-| beth_shemesh | Sotá 35a | ✓ hombres de Bet-semes heridos (1 Sam 6:19) |
-| beth_shemesh | Rambam, Beit HaBechirah 4:1 | no comprobada (fallo de consulta) |
-| gibeon | Avodá Zará 25a; Bereshit Rabbah 6 | ⚠ Josué y el sol (Jos 10:13); no nombran Gabaón |
-| lachish | Sanhedrin 94b | ⚠ Senaquerib/Isaías 37; no nombra Laquis |
-| lachish | "Midrash Rabbah, Isaías 37" | ✗ no existe un Midrash Rabbah sobre Isaías en Sefaria |
-| ziklag | Berajot 10a | ✗ no menciona Siclag (trata los salmos de David y la enfermedad de Ezequías) |
-| ziklag | Midrash Samuel 23 | referencia válida; tema no comprobado |
-| anathoth | Ibn Kathir, Al-Baqara 2:61 | ✗ trata del maná y las codornices; sin relación con Anatot/Jeremías |
-| tishbe | Ibn Kathir (Ilyas, 37:123) | ✓ Ilyas enviado a Israel; no nombra Tishbe |
-| joppa | Ibn Kathir (As-Saffat, Yunus) | ✓ tema Yunus; no nombra Jope |
-| gath | Corán 2:246-251 | ✓ Talut y Yalut (por conocimiento, no consultada) |
-| zobah, judea, egipto, nazareth | "Tanaj / Talmud", "Talmud", "Corán / Hadiz" (x2) | vagas: no verificables |
-Resumen: 7 correctas, 2 parciales, 2 erróneas (+1 obra inexistente), 4 vagas.
+Revisadas las 306 entradas de judaísmo e islam de las fichas en español. Sustituye al muestreo del 19 de octubre de 2026, que queda en el historial de git.
+
+- **Contra qué se comprobó:** exportación oficial de Sefaria (Talmud, Mishná, Midrash, Targum, Mishné Torá), texto del Corán en español, tafsir de Ibn Kathir (spa5k/tafsir_api) y hadices de Bujari y Muslim (fawazahmed0/hadith-api).
+- **Resultado:** 247 entradas cambiadas y 59 sin cambios. Las citas erróneas se corrigieron o se retiraron. Las fórmulas vagas («Tanaj / Talmud», «Corán / Hadiz», «Comentario rabínico tradicional…») se cambiaron por una referencia concreta o se retiraron.
+
+> ⚠ **Límites.** En 51 fichas no se localizó fuente rabínica para lo que se atribuía a la tradición judía: el texto se reescribió a partir del pasaje bíblico y las lecturas son interpretación del proyecto. No se comprobaron las obras de Josefo, Ben Sira, Eldad ha-Dani e Ibn Battuta. Las referencias del cristianismo no entraron en esta revisión. Las versiones en inglés e italiano (`en/`, `it/`), que no están activas, conservan las citas anteriores.

@@ -164,7 +164,7 @@
         },
         "judaismo": {
           "fuente_primaria": "2 Reyes 17:1-23",
-          "fuente_secundaria": "Talmud Bavli, Sanhedrin 110b; Midrash Bereshit Rabbah 73; Eldad ha-Dani (siglo IX)",
+          "fuente_secundaria": "Talmud Bavli, Sanedrín 110b (si volverán las diez tribus) y Meguilá 14b (Jeremías las trajo de vuelta); Midrash Rabbah, Génesis 73:6 (el Sambatión); Eldad ha-Dani (siglo IX)",
           "descripcion": "El debate talmúdico gira en torno a si las diez tribus regresarán en la era mesiánica. Algunas fuentes afirman que ya regresaron y se asimilaron; otras sostienen que están más allá del río Sambatión. Comunidades de todo el mundo reivindican descendencia de las tribus deportadas.",
           "similitudes": "La idea de un pueblo disperso que mantiene su identidad es compartida por diversas tradiciones.",
           "diferencias": "El judaísmo rabínico es ambivalente sobre la realidad física del regreso; la mayoría de las comunidades reclamantes han sido examinadas con escepticismo.",
@@ -283,7 +283,7 @@
             "islam": false
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "2 Re 17:24-34; Mishná Nidá 4:1",
             "fuente_secundaria": "",
             "descripcion": "Los samaritanos eran considerados impuros por los judíos por su mezcla étnica y cultual.",
             "diferencias": null,

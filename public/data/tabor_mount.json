@@ -140,7 +140,7 @@
         },
         "judaismo": {
           "fuente_primaria": "Jue 4:1-16; Jue 5:1-31 (Cántico de Débora)",
-          "fuente_secundaria": "Comentario rabínico tradicional sobre el liderazgo profético y militar conjunto de Débora y Barac, y el extenso Cántico de Débora como uno de los poemas más antiguos de la literatura hebrea",
+          "fuente_secundaria": "Talmud Bavli, Meguilá 14a (Débora, profetisa)",
           "descripcion": "La tradición judía valora especialmente el doble liderazgo de Débora y Barac desde el Tabor como modelo de cooperación entre autoridad profética femenina y liderazgo militar masculino, y considera el Cántico de Débora que conmemora la victoria como uno de los textos poéticos más antiguos preservados en toda la Biblia hebrea, fuente histórica valiosa sobre la organización tribal temprana de Israel.",
           "similitudes": "Comparte con el cristianismo el reconocimiento de Débora como figura de liderazgo profético excepcional.",
           "diferencias": null,
@@ -266,12 +266,12 @@
             "islam": false
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "Éx 19-20",
             "fuente_secundaria": "",
-            "descripcion": "El Sinaí fue el monte de la revelación de Dios a Moisés; el Tabor se convierte en su equivalente neotestamentario.",
+            "descripcion": "El Sinaí es el monte donde Dios se revela a Moisés (Éx 19-20). La comparación con el Tabor es cristiana.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "El Sinaí fue el monte de la revelación de Dios a Moisés; el Tabor se convierte en su equivalente neotestamentario.",
+            "significado_teologico": "El Sinaí es el monte donde Dios se revela a Moisés (Éx 19-20). La comparación con el Tabor es cristiana.",
             "posible_relacion_cultural": null
           },
           "cristianismo": {

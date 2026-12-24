@@ -166,8 +166,8 @@
         },
         "judaismo": {
           "fuente_primaria": "Miqueas 5:2; 1 Samuel 16:1-13",
-          "fuente_secundaria": "Talmud Bavli, Sanhedrin 98b; Midrash Eija Rabbati; Zohar III, 272a",
-          "descripcion": "La tradición talmúdica vincula la profecía de Miqueas con la expectativa del Mesías hijo de David. El Zohar desarrolla la idea de que el Mesías nació en Belén el mismo día de la destrucción del Templo. Algunos textos mencionan a un Mesías que espera en las puertas de Roma entre los pobres y leprosos.",
+          "fuente_secundaria": "Talmud Bavli, Sanedrín 98a; Midrash Rabbah, Lamentaciones 1:51; Targum Jonatán a Miqueas 5:1",
+          "descripcion": "El Targum Jonatán aplica la profecía de Miqueas al Mesías. El Midrash (Lamentaciones Rabbah 1:51) cuenta que el Mesías nació en Belén el día de la destrucción del Templo. El Talmud (Sanedrín 98a) lo describe a las puertas de Roma, entre los pobres y los enfermos.",
           "similitudes": "Belén como origen del rey ungido es compartida por las tradiciones judía y cristiana.",
           "diferencias": "El judaísmo espera al Mesías aún por venir; el cristianismo afirma que ya vino en la persona de Jesús de Nazaret nacido en Belén.",
           "significado_teologico": "La pequeñez de Belén contra la grandeza del Mesías: YHWH invierte los valores humanos, eligiendo lo pequeño para manifestar lo grande.",
@@ -288,12 +288,12 @@
             "islam": true
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "Miq 5:2; Targum Jonatán a Miqueas 5:1",
             "fuente_secundaria": "",
-            "descripcion": "Miqueas 5:2 profetiza que el gobernante de Israel saldrá de Belén; los rabinos lo identifican con el Mesías.",
+            "descripcion": "Miqueas 5:2 anuncia que el gobernante de Israel saldrá de Belén; el Targum Jonatán lo identifica con el Mesías.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "Miqueas 5:2 profetiza que el gobernante de Israel saldrá de Belén; los rabinos lo identifican con el Mesías.",
+            "significado_teologico": "Miqueas 5:2 anuncia que el gobernante de Israel saldrá de Belén; el Targum Jonatán lo identifica con el Mesías.",
             "posible_relacion_cultural": null
           },
           "cristianismo": {
@@ -306,8 +306,8 @@
             "posible_relacion_cultural": null
           },
           "islam": {
-            "fuente_primaria": "Corán / Hadiz",
-            "fuente_secundaria": "",
+            "fuente_primaria": "Corán 19:16-23",
+            "fuente_secundaria": "Ibn Kathir, Tafsir 19:22 (nombra Belén)",
             "descripcion": "El Corán relata el nacimiento milagroso de Isa (Jesús) de la virgen Maryam, aunque no menciona Belén explícitamente.",
             "diferencias": null,
             "similitudes": null,

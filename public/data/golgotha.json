@@ -118,12 +118,12 @@
           "islam": true
         },
         "judaismo": {
-          "fuente_primaria": "Tanaj / Talmud",
+          "fuente_primaria": "Talmud Bavli, Sotá 14a",
           "fuente_secundaria": "",
-          "descripcion": "La tipología bíblica prefigura la muerte de Jesús en el Gólgota: el siervo sufriente (Is 53), el cordero pascual (Ex 12).",
+          "descripcion": "El judaísmo no lee en Isaías 53 un anuncio de la muerte de Jesús. El Talmud (Sotá 14a) aplica Is 53:12 a Moisés, que intercedió por Israel.",
           "diferencias": null,
           "similitudes": null,
-          "significado_teologico": "La tipología bíblica prefigura la muerte de Jesús en el Gólgota: el siervo sufriente (Is 53), el cordero pascual (Ex 12).",
+          "significado_teologico": "El judaísmo no lee en Isaías 53 un anuncio de la muerte de Jesús. El Talmud (Sotá 14a) aplica Is 53:12 a Moisés, que intercedió por Israel.",
           "posible_relacion_cultural": null
         },
         "cristianismo": {

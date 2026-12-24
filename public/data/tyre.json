@@ -169,7 +169,7 @@
         },
         "judaismo": {
           "fuente_primaria": "Ezequiel 28:1-19",
-          "fuente_secundaria": "Midrash sobre Ezequiel; comentario de Rashi a Ez 28",
+          "fuente_secundaria": "Talmud Bavli, Bava Batra 75a (Hiram, rey de Tiro, y Ez 28:13); comentario de Rashi a Ez 28",
           "descripcion": "El oráculo de Ezequiel describe a un ser perfectamente sabio y hermoso, cubierto de piedras preciosas, que habitaba en el monte santo de Dios, hasta que la injusticia encontrada en él llevó a su expulsión. Los comentaristas medievales debaten si se trata del rey histórico de Tiro o de una figura mítica primordial.",
           "similitudes": "El ser perfecto expulsado del jardín divino tiene paralelos en el mito del Adapa babilónico y en el relato del Edén.",
           "diferencias": "El texto bíblico aplica el mito a un rey histórico concreto, politizando el lenguaje mítico.",
@@ -290,7 +290,7 @@
             "islam": false
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "Is 23; Ez 26-28",
             "fuente_secundaria": "",
             "descripcion": "Tiro fue condenada por los profetas AT (Ez 26-28; Is 23) por su soberbia.",
             "diferencias": null,

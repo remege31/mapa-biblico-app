@@ -184,8 +184,8 @@
         },
         "judaismo": {
           "fuente_primaria": "Éx 7:14-12:36",
-          "fuente_secundaria": "Midrash Rabbah, Éxodo 25:1 — las plagas como demostración de la soberanía de Yahvé sobre los dioses de Egipto; el cielo como origen de todos los actos divinos",
-          "descripcion": "Las diez plagas son la demostración de la soberanía de Yahvé sobre los dioses de Egipto — cada plaga ataca a una deidad específica del panteón egipcio. El Pesaj (Pascua) conmemora la última plaga y la liberación de Egipto. Es la fiesta fundacional del judaísmo.",
+          "fuente_secundaria": "Midrash Rabbah, Éxodo 9:9-11 (la primera plaga, contra el Nilo)",
+          "descripcion": "Las diez plagas son la demostración de la soberanía de Yahvé sobre los dioses de Egipto — el Midrash explica que la primera golpeó el Nilo porque los egipcios lo adoraban. El Pesaj (Pascua) conmemora la última plaga y la liberación de Egipto. Es la fiesta fundacional del judaísmo.",
           "diferencias": null,
           "similitudes": null,
           "significado_teologico": "Yahvé demuestra su superioridad sobre todos los dioses. La liberación de Egipto define a Israel como pueblo del Éxodo.",
@@ -318,7 +318,7 @@
             "islam": true
           },
           "judaismo": {
-            "fuente_primaria": "Talmud / Tradición judía",
+            "fuente_primaria": "Éx 12-15",
             "fuente_secundaria": "",
             "descripcion": "El éxodo de Israel de Egipto es el evento fundacional del pueblo de Dios (Ex 12-15).",
             "diferencias": null,
@@ -336,12 +336,12 @@
             "posible_relacion_cultural": null
           },
           "islam": {
-            "fuente_primaria": "Corán / Hadiz",
-            "fuente_secundaria": "",
-            "descripcion": "El Islam reconoce la infancia de Isa (Jesús) como milagrosa pero no menciona el episodio egipcio en el Corán.",
+            "fuente_primaria": "Corán 23:50",
+            "fuente_secundaria": "Ibn Kathir, Tafsir 23:50",
+            "descripcion": "El Corán no narra la huida a Egipto. Habla de un lugar alto donde Maryam e Isa hallaron refugio (23:50); Ibn Kathir recoge, entre otras, la opinión de que era Damasco.",
             "diferencias": null,
             "similitudes": null,
-            "significado_teologico": "El Islam reconoce la infancia de Isa (Jesús) como milagrosa pero no menciona el episodio egipcio en el Corán.",
+            "significado_teologico": "El Corán no narra la huida a Egipto. Habla de un lugar alto donde Maryam e Isa hallaron refugio (23:50); Ibn Kathir recoge, entre otras, la opinión de que era Damasco.",
             "posible_relacion_cultural": null
           }
         }

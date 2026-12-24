@@ -118,7 +118,7 @@
           "islam": true
         },
         "judaismo": {
-          "fuente_primaria": "Tanaj / Talmud",
+          "fuente_primaria": "Dn 5:25-28",
           "fuente_secundaria": "",
           "descripcion": "Mene, Tekel, Parsín: Daniel interpreta los signos que anuncian el fin del reino caldeo.",
           "diferencias": null,
@@ -130,10 +130,10 @@
         "islam": {
           "fuente_primaria": "Cor 2:102",
           "fuente_secundaria": "",
-          "descripcion": "Babilonia aparece en el Corán como lugar del castigo a quienes practicaron la magia (Cor 2:102).",
+          "descripcion": "El Corán sitúa en Babilonia a los ángeles Harut y Marut, que enseñaban magia como prueba (Cor 2:102).",
           "diferencias": null,
           "similitudes": null,
-          "significado_teologico": "Babilonia aparece en el Corán como lugar del castigo a quienes practicaron la magia (Cor 2:102).",
+          "significado_teologico": "El Corán sitúa en Babilonia a los ángeles Harut y Marut, que enseñaban magia como prueba (Cor 2:102).",
           "posible_relacion_cultural": null
         }
       }
