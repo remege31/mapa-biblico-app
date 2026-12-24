@@ -116,7 +116,7 @@ export function makeIcon(
             natSub === 'montania' ? 'clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;'
             : natSub === 'valle' ? 'clip-path:polygon(0% 0%, 100% 0%, 50% 100%);border:none;'
             : natSub === 'desierto' ? 'clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);border:none;'
-            : natSub === 'agua' ? 'border-radius:50%;'
+            : natSub === 'agua' ? 'border-radius:0 50% 50% 50%;transform:rotate(45deg);'
             : jerarquiaLugar === 'sublugar' ? 'border-radius:2px;'
             : 'border-radius:50%;'
           }

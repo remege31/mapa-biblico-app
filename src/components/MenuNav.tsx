@@ -5,6 +5,7 @@ import { t, LangContext } from '../data/ui'
 import { DrawerHeader } from './InfoCards'
 import { getTerritoryName } from '../data/territorios'
 import { Glosarios } from './Glosarios'
+import { MenuAtlas } from '../atlas'
 import { urlReporte } from '../data/reporte'
 
 export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugares, rutas, territorios, onSelectLugar, onSelectRuta, onSelectTerritorio, lang, activoLugarId, activoRutaId, activoTerr }: {
@@ -75,6 +76,7 @@ export function MenuNav({ lastPlace, onGoToPlace, onClose, onShowWelcome, lugare
     <>
       <DrawerHeader title={t(lang, 'app_title')} onClose={onClose} />
       <div id="panel-body" className="panel-body-scroll">
+        <MenuAtlas mapa="biblico" bajada={t(lang, 'map_tag')} lang={lang} />
         <button className="menu-last-place" onClick={onGoToPlace}>
           <span className="menu-last-text">
             <em>{labelPrefix}</em>

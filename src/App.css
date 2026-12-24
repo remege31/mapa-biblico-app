@@ -1249,31 +1249,12 @@ button.menu-item-disabled:disabled { cursor: default; }
   box-shadow: 0 1px 5px rgba(60,48,32,0.18);
   max-width: 260px;
 }
-#map-title-line {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 #map-title {
   font-family: var(--font);
   font-size: 18px;
   color: var(--ink);
   letter-spacing: 0.02em;
 }
-#map-title-desc {
-  font-size: 13px;
-  color: var(--gray);
-}
-#map-title-tag {
-  font-size: 13px;
-  color: var(--gray);
-  font-style: italic;
-  font-family: var(--font);
-  line-height: 1.4;
-  margin-top: 2px;
-}
-
 /* capas: abajo-izquierda, sobre el zoom, fuera de la zona del panel/menú */
 #map-ctl-bl {
   top: auto;
@@ -1405,9 +1386,7 @@ button.menu-item-disabled:disabled { cursor: default; }
 @media (max-width: 768px) {
   #map-ctl-tl { left: 8px; }
   #map-ctl-tr { right: 8px; }
-  #map-title-card { max-width: 190px; padding: 6px 10px; }
   #map-title { font-size: 16px; }
-  #map-title-tag { display: none; }
   #map-ctl-bl { bottom: 90px; left: 8px; }
   #topbar-search-wrap { width: 150px; }
   #search-dropdown { width: 220px; }
@@ -1608,6 +1587,7 @@ button.menu-item-disabled:disabled { cursor: default; }
 /* leyenda de pines: misma forma y color que el pin del mapa */
 .lg-ico { width: 11px; height: 11px; flex-shrink: 0; display: inline-block; }
 .lg-circle { border-radius: 50%; }
+.lg-drop { border-radius: 0 50% 50% 50%; transform: rotate(45deg); }
 .lg-square { border-radius: 2px; }
 .lg-triangle { clip-path: polygon(50% 0, 0 100%, 100% 100%); }
 .lg-triangle-down { clip-path: polygon(0 0, 100% 0, 50% 100%); }
@@ -1660,7 +1640,7 @@ button.menu-item-disabled:disabled { cursor: default; }
 /* sin hueco en la fila superior: baja debajo de las pestañas */
 @media (max-width: 880px) { #support-link { top: 160px; left: calc((100% - var(--panel-w)) / 2); } }
 @media (max-width: 768px) {
-  #support-link { top: 108px; left: 50%; font-size: 14px; padding: 0 16px; }
+  #support-link { top: 118px; left: 50%; font-size: 14px; padding: 0 16px; }
   /* los cajones son translúcidos: se oculta para que no se lea a través */
   #app:has(#panel.drawer-open, #menu-drawer.drawer-open) #support-link { visibility: hidden; }
 }

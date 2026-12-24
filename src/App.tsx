@@ -7,6 +7,7 @@ import { subtipoDe, isSubtipoKey, type SubtipoKey } from './data/subtipos'
 import { Timeline } from './components/Timeline'
 import { Panel } from './components/Panel'
 import { MenuNav } from './components/MenuNav'
+import { TituloMapa } from './atlas'
 import { PanelRuta } from './components/PanelRuta'
 import { PanelTerritorio } from './components/PanelTerritorio'
 import type {
@@ -445,12 +446,7 @@ export default function App() {
       {/* T2a: controles flotantes sobre el mapa full-screen */}
       {/* título del mapa: esquina superior izquierda */}
       <div id="map-ctl-tl" className="map-ctl">
-        <div id="map-title-card">
-          <div id="map-title-line">
-            <h1 id="map-title">{t(lang, 'app_title')}</h1>
-          </div>
-          <div id="map-title-tag">{t(lang, 'map_tag')}</div>
-        </div>
+        <TituloMapa mapa="biblico" titulo={t(lang, 'app_title')} lang={lang} />
         <div id="testament-card" role="group" aria-label={t(lang, 'test_filter')}>
           <div id="testament-toggle">
             {(['ambos', 'AT', 'NT'] as const).map(modo => (
